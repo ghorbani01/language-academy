@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<script type="importmap">{"imports":{"three":"./asset/three.module.js"}}</script>
+<link rel="modulepreload" href="asset/three.module.js" fetchpriority="high">
+<link rel="preload" as="image" href="asset/Whole_world.jpg" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="asset/earth_normal_2048.jpg" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="asset/earth_specular_2048.jpg" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" as="image" href="asset/earth_clouds_1024.webp" crossorigin="anonymous" fetchpriority="high">
+<title>ISIC — Learn English, Live Bigger.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#EEF1F5;--beige:#E8ECF1;--alt:#F6F8FB;--ink:#0F0F0F;--mute:#555A62;--blue:#304FB4;--line:#d3d9e1;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4.2vw,56px)}
+.lbl{font-size:12px;font-weight:500;display:flex;align-items:center;gap:12px}
+.lbl:after{content:"";width:32px;height:1px;background:var(--mute);opacity:.6}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#0D0D0D;color:#fff;border-radius:99px;padding:10px 18px;font-size:12px;font-weight:500;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-1px);background:var(--blue)}
+.link{font-size:12px;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:2px;transition:gap .25s}.link:hover{gap:14px}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:.95}
+/* header */
+header{position:fixed;left:0;right:0;top:0;z-index:50;background:var(--cream)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:46px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(18px,2.4vw,32px);font-size:11px;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+/* hero */
+.hero{position:relative;background:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60%);align-items:end;min-height:100vh;min-height:100svh;padding-top:46px}
+.hero-l{align-self:center;padding:30px 0 60px}
+.pill{display:inline-block;border:1px solid var(--mute);border-radius:99px;padding:4px 12px;font-size:10px;color:var(--mute);margin-bottom:22px}
+.hero h1{font-size:clamp(46px,6.6vw,92px);line-height:.92;margin-bottom:clamp(20px,3vw,40px)}
+.hero p{font-size:clamp(13px,1.45vw,17px);line-height:1.4;margin-bottom:28px}
+.story{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:500;background:none;border:0;cursor:pointer;color:var(--ink)}
+.story span{width:clamp(36px,3.8vw,46px);aspect-ratio:1;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:15px;transition:transform .3s}
+.story:hover span{transform:scale(1.08)}
+.hero-r{justify-self:end;align-self:end;width:calc(100% + clamp(20px,4.2vw,56px));margin-right:calc(-1*clamp(20px,4.2vw,56px));mix-blend-mode:multiply}
+.hero-r img{width:100%;max-height:calc(100svh - 52px);object-fit:contain;object-position:right bottom;display:block}
+/* countries */
+.countries{background:var(--alt);padding:clamp(20px,3vw,34px) 0 clamp(22px,3vw,34px)}
+.countries .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+.cty{text-align:center;font-size:13px;font-weight:500;padding:0 8px;border-left:1px solid #d6dce4}.cty:first-child{border:0}
+.cty div{height:clamp(70px,11vw,110px);display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;isolation:isolate}
+.cty div:before{content:"";position:absolute;left:50%;top:50%;z-index:0;width:clamp(45px,6.2vw,78px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r,0deg));background:var(--blue);opacity:.13;border-radius:var(--b)}.cty:nth-child(1){--b:58% 42% 61% 39%/46% 55% 45% 54%;--r:-8deg}.cty:nth-child(2){--b:41% 59% 36% 64%/57% 40% 60% 43%;--r:12deg}.cty:nth-child(3){--b:63% 37% 54% 46%/41% 62% 38% 59%;--r:4deg}.cty:nth-child(4){--b:46% 54% 38% 62%/60% 38% 62% 40%;--r:-14deg}.cty:nth-child(5){--b:55% 45% 63% 37%/43% 57% 43% 57%;--r:20deg}.cty:nth-child(6){--b:38% 62% 47% 53%/52% 44% 56% 48%;--r:-4deg}.cty img{position:relative;z-index:1;max-height:100%;width:auto;max-width:90%;object-fit:contain}
+/* founder */
+.founder{padding:clamp(30px,4vw,56px) 0}
+.founder .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,5vw,80px)}
+.founder img{width:100%;max-width:520px;mix-blend-mode:multiply;margin-left:auto}
+.founder h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.9vw,50px);letter-spacing:-.01em;margin:16px 0 clamp(22px,3vw,42px)}
+.quote{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.2vw,42px);line-height:1.05;letter-spacing:-.015em}
+.sig{font-family:'Caveat',cursive;font-size:30px;margin-top:22px;color:#222;transform:rotate(-3deg);display:inline-block}
+/* explore: pinned globe */
+.explore{position:relative;height:500vh;background:var(--alt)}
+.stage{position:sticky;top:46px;height:calc(100vh - 46px);display:flex;align-items:center;overflow:hidden}
+.explore .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,3vw,44px)}
+.info{display:grid;margin-bottom:clamp(18px,2.2vw,30px)}
+.info>div{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+.info>div.on{opacity:1;transform:none;transition:opacity .7s ease .12s,transform .8s cubic-bezier(.2,.7,.2,1) .12s}
+.info h2{font-size:clamp(44px,5vw,72px);margin-bottom:12px}
+.info p{font-size:clamp(13px,1.2vw,16px);line-height:1.45;color:var(--mute);max-width:38ch}
+.collage{position:relative;width:100%;aspect-ratio:1.6/1}
+.set{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:6px;pointer-events:none}
+.set img{width:100%;height:100%;object-fit:cover;border-radius:6px;background:#d6dce4;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .3s ease,transform .3s ease}
+.set.on img{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.set img:nth-child(2){--d:.08s}.set img:nth-child(3){--d:.16s}.set img:nth-child(4){--d:.24s}
+.c1{grid-area:1/1/3/3}.c2{grid-area:1/3/2/5}.c3{grid-area:2/3/3/4}.c4{grid-area:2/4/3/5}
+.rail{position:relative;height:40px;margin-top:clamp(18px,2.2vw,28px)}
+.rail:before,.rail i{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.rail i{background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.rail button{position:absolute;top:0;left:calc(var(--p)*100%);transform:translateX(calc(var(--p)*-100%));background:none;border:0;padding:16px 0 0;font:500 12px var(--sans);color:var(--mute);cursor:pointer;white-space:nowrap;transition:color .3s}
+.rail button:before{content:"";position:absolute;top:-3px;left:calc(var(--p)*100%);width:7px;height:7px;border-radius:50%;background:var(--cream);border:1px solid var(--mute);transform:translateX(-50%);transition:background .3s,border-color .3s}
+.rail button:hover,.rail button.on{color:var(--ink)}
+.rail button.on:before,.rail button.done:before{background:var(--ink);border-color:var(--ink)}
+.explore .rail button:not(.on):not(.done):before{background:var(--alt)}
+.globe{position:relative;aspect-ratio:1;width:min(calc((100% + 56px)*.81),calc((100vh - 46px - 70px)*.81));margin-right:-88px;justify-self:end}.globe:before{content:"";position:absolute;inset:10%;border-radius:50%;background:rgb(28 38 70 / 80%);filter:blur(26px);transform:translate(4%,6%)}.gfb{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fa6e6,#2a54a8 55%,#0f2a63)}.globe canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+/* school */
+.school{position:relative;height:100vh;min-height:600px;padding-top:46px;display:flex;align-items:center;background:var(--beige);overflow:hidden}
+.school .wrap{width:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.school h2{font-size:clamp(48px,6vw,92px);line-height:.9;margin:16px 0 clamp(20px,2.6vw,34px)}
+.school h2 em{font-style:normal;color:var(--blue)}
+.school .sub{font-size:clamp(13px,1.3vw,17px);line-height:1.5;color:var(--mute);max-width:36ch}
+.gallery{position:relative;justify-self:end;width:100%;height:calc(100vh - 46px - 90px);min-height:480px}
+.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:100%;gap:14px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.cl{min-width:0}
+.trk{display:flex;flex-direction:column;gap:14px;padding-bottom:14px;animation:roll var(--t,44s) linear infinite}
+.cl.dn .trk{animation-direction:reverse}
+.cl:nth-child(2) .trk{animation-delay:-18s}.cl:nth-child(3) .trk{animation-delay:-7s}
+@keyframes roll{to{transform:translateY(-33.3333%)}}
+.mosaic:hover .trk{animation-play-state:paused}
+.pic{position:relative;border-radius:14px;overflow:hidden;background:#d6dce4;aspect-ratio:var(--a,3/4)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.hand{--r:-5deg;position:absolute;left:-104px;top:7%;z-index:3;font-family:'Caveat',cursive;font-size:clamp(22px,2.4vw,32px);color:#222;line-height:1;transform:rotate(var(--r))}
+.hand svg{display:block;width:56px;height:28px;margin:2px 0 0 26px;fill:none;stroke:#222;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.school .cl,.school .hand,.school .copy>*{transition:opacity .9s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.school.rev .cl{opacity:0;transform:translateY(40px)}
+.school.rev .hand{opacity:0;transform:translateY(20px) rotate(var(--r))}
+.school.rev .copy>*{opacity:0;transform:translateY(22px)}
+.school.in .cl{opacity:1;transform:none}
+.school.in .hand{opacity:1;transform:rotate(var(--r))}
+.school.in .copy>*{opacity:1;transform:none}
+.copy>:nth-child(1){--d:.05s}.copy>:nth-child(2){--d:.15s}.copy>:nth-child(3){--d:.28s}
+@media(prefers-reduced-motion:reduce){.trk{animation:none!important}.school .cl,.school .hand,.school .copy>*{transition-duration:.01s!important;transition-delay:0s!important}}
+/* level */
+.level{position:relative;height:400vh;background:var(--cream)}
+.level .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,96px)}
+.level h2{font-size:clamp(54px,6.4vw,96px);margin-bottom:clamp(16px,2vw,26px);color:var(--blue)}
+.level .lead{font-size:clamp(14px,1.3vw,17px);line-height:1.45;color:var(--mute);max-width:40ch}
+.level .lead b{color:var(--blue);font-weight:700}
+.level .rail{margin-top:clamp(28px,4vw,56px)}
+.reader{background:#FCFDFE;border:1px solid #e3e8ef;border-radius:22px;padding:clamp(26px,3vw,44px);display:grid;gap:clamp(22px,2.6vw,34px)}
+.lvtxt{display:grid}
+.lvtxt p{grid-area:1/1;font-family:var(--sans);font-weight:500;font-size:clamp(18px,1.75vw,24px);line-height:1.55;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+.lvtxt p.on{opacity:1;transform:none;transition:opacity .7s ease .12s,transform .8s cubic-bezier(.2,.7,.2,1) .12s}
+.lvtxt .w{transition:color .18s ease}.lvtxt .w.say{color:var(--blue)}
+.rbar{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--line)}
+.level .btn{border:0;cursor:pointer;font-family:var(--sans)}
+.level .btn svg{font-size:15px}
+.level .btn .s2,.level .btn.play .s1{display:none}.level .btn.play .s2{display:block}
+.level .btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* why */
+.why{padding:clamp(42px,5.6vw,72px) 0;background:var(--cream)}
+.why .wrap{display:grid;grid-template-columns:1fr 1.45fr;align-items:center;gap:30px}
+.why h2{font-size:clamp(32px,4.2vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:12px 0 20px}
+.why h2+i{display:block;width:26px;height:1px;background:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(4,1fr)}
+.feat div{text-align:center;padding:0 12px;border-left:1px solid #d3d9e1;font-size:11px;color:var(--mute);line-height:1.35}
+.feat div:first-child{border:0}
+.feat em{display:grid;place-items:center;margin:0 auto 14px;font-size:30px;color:var(--ink);font-style:normal}
+.feat strong{display:block;color:var(--ink);font-size:12px;font-weight:600;margin-bottom:6px}
+/* reviews */
+.reviews{padding:clamp(42px,5.6vw,72px) 0;background:var(--alt)}
+.reviews .wrap{display:grid;grid-template-columns:.8fr 2.2fr;gap:clamp(20px,3vw,40px);align-items:center}
+.reviews h2{font-size:clamp(34px,4.3vw,54px);margin:14px 0 20px;line-height:.98}
+.arr{display:flex;gap:12px}
+.arr button{width:28px;height:28px;border-radius:50%;border:1px solid var(--mute);background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:13px;transition:background .25s,color .25s}
+.arr button:hover{background:var(--ink);color:#fff}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px}
+.track::-webkit-scrollbar{display:none}
+.track.tk-on{overflow:hidden;scroll-snap-type:none;touch-action:pan-y;overscroll-behavior-x:contain;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.track.tk-on.drag{cursor:grabbing}
+.tk{display:flex;flex:0 0 100%;width:100%;min-width:0;gap:16px;will-change:transform}
+.tk.anim{transition:transform .48s cubic-bezier(.22,.7,.2,1)}
+.tk .card{scroll-snap-align:none}
+.tk img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.tk.anim{transition-duration:.01s}}
+.card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;background:#FCFDFE;border:1px solid #e3e8ef;border-radius:20px;padding:28px 24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:216px}
+.card q{quotes:none;display:block;font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.5;color:var(--ink)}
+.who{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.who img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.nm{display:grid;gap:2px;min-width:0}.nm b{font-size:12.5px;font-weight:600}.nm span{font-size:10.5px;color:var(--mute)}
+.lv{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:600;color:var(--blue);background:rgba(48,79,180,.1);padding:4px 10px;border-radius:99px;white-space:nowrap}
+/* location */
+.loc{padding:clamp(30px,4vw,50px) 0 clamp(50px,6vw,80px);background:var(--cream)}
+.loc .wrap{display:grid;grid-template-columns:.8fr 1.9fr;gap:clamp(20px,3vw,40px);align-items:center}
+.loc h2{font-size:clamp(34px,4.4vw,54px);font-weight:700;letter-spacing:-.03em;margin:12px 0 14px}
+.loc p{font-size:11px;color:var(--mute);margin-bottom:20px}
+.loc ul{list-style:none;font-size:11px;display:grid;gap:8px;margin-bottom:24px}
+.loc li{display:flex;gap:8px;align-items:center}
+.map{position:relative;overflow:hidden;border-radius:14px;width:80%;margin-left:auto;aspect-ratio:1.92/1;background:#dce1e8}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}@media(max-width:900px){.map{aspect-ratio:4/3}}
+.note{font-size:9px;color:var(--mute);margin-top:8px;opacity:.8}
+/* footer */
+footer{background:#0A0A0A;color:#fff;padding:clamp(26px,3vw,38px) 0}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;align-items:center;gap:20px}
+.fl{display:flex;align-items:center;gap:16px;font-size:12px}
+.fl .logo{font-size:26px;padding-right:16px;border-right:1px solid #666}
+.fn{display:flex;gap:22px;font-size:11.5px;justify-content:center}
+.fn a:hover{opacity:.7}
+.soc{display:flex;gap:12px;justify-content:flex-end}
+.soc a{width:28px;height:28px;border:1px solid #888;border-radius:50%;display:grid;place-items:center;font-size:14px;transition:background .25s,color .25s}
+.soc a:hover{background:#fff;color:#000}
+/* reveal */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.set img,.info>div{transition-duration:.01s!important;transition-delay:0s!important}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* tablet */
+@media(max-width:900px){
+.level .wrap{grid-template-columns:1fr}
+.why .wrap,.reviews .wrap,.loc .wrap{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero-r{width:100%;margin-right:0;max-width:680px}.hero-r img{max-height:none}
+.card{flex-basis:calc((100% - 16px)/2)}
+footer .wrap{grid-template-columns:1fr;justify-items:center}.soc{justify-content:center}}
+/* mobile */
+@media(max-width:640px){
+/* mobile header: logo + About / Location links (same look as desktop), no menu */
+#nav{gap:22px;font-size:13px}
+#nav a{padding:14px 2px}
+#nav a:not([href="#about"]):not([href="#location"]){display:none}
+.hero-l{padding:24px 0 10px}.hero-r{max-width:100%}
+.countries .wrap{grid-template-columns:repeat(3,1fr);row-gap:22px}.cty:nth-child(4){border:0}
+.founder .wrap{grid-template-columns:1fr}.founder img{margin:0 auto}
+.feat{grid-template-columns:1fr 1fr;row-gap:28px}.feat div:nth-child(3){border:0}
+.card{flex-basis:84%}.fn{flex-wrap:wrap;justify-content:center;gap:14px 20px}.fl{flex-direction:column;gap:10px}.fl .logo{border:0;padding:0}}
+/* ===== phone refinements: max-width 640px only, laptop untouched ===== */
+@media(max-width:640px){
+:root{--px:clamp(20px,4.2vw,56px)}
+html{-webkit-text-size-adjust:100%}
+/* hero */
+.hero .wrap{grid-template-rows:minmax(0,1fr) auto}
+.hero-l{align-self:center;padding:26px 0 6px}
+.pill{font-size:11px;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,13.4vw,60px);margin-bottom:16px}
+.hero p{font-size:15px;line-height:1.45;margin-bottom:22px}
+.story{font-size:13px}.story span{width:44px}
+.hero-r{width:calc(100% + 2*var(--px));margin:0 calc(-1*var(--px));max-width:none;justify-self:start}
+.hero-r img{max-height:none;width:100%;height:auto}
+/* countries */
+.countries{padding:24px 0}
+.cty{font-size:12.5px;padding:0 4px}
+.cty div{height:84px;margin-bottom:10px}
+.cty div:before{width:60px}
+/* founder */
+.founder{padding:34px 0 40px}
+.founder .wrap{gap:20px}
+.founder img{max-width:min(320px,86%)}
+.founder h2{font-size:32px;margin:12px 0 22px}
+.quote{font-size:28px;line-height:1.1;text-wrap:balance}
+.sig{font-size:28px;margin-top:16px}
+/* pinned sections use the small viewport height so nothing hides behind browser bars */
+.stage{height:calc(100vh - 46px);height:calc(100svh - 46px)}
+.explore{height:500vh;height:500svh}
+.level{height:400vh;height:400svh}
+/* explore: globe on top, then title + text, then a square photo mosaic, then the line rail */
+.explore .wrap{--R:calc(100svh - 246px);--G:clamp(121px,calc(var(--R)*.462),286px);--cw:min(calc(100vw - 2*var(--px) - 56px),max(150px,calc(var(--R) - var(--G) + 20px)));display:grid;grid-template-columns:minmax(0,1fr) var(--cw) minmax(0,1fr);justify-items:center;align-content:center;align-items:center;row-gap:14px;column-gap:0;height:100%;padding-top:14px;padding-bottom:14px}
+.explore .col{display:contents}
+.globe{grid-area:1/1/2/4;justify-self:center;align-self:center;width:var(--G);margin:0}
+.info{grid-area:2/1/3/4;margin:24px 0 0;justify-self:stretch;text-align:center}
+.info h2{font-size:clamp(38px,11.5vw,50px);margin-bottom:6px}
+.info p{font-size:13.5px;max-width:none;margin:0 auto}
+.collage{grid-area:3/2;width:100%;aspect-ratio:1/1;height:auto}
+.set{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:5px}
+.set img{border-radius:10px;min-width:0;min-height:0}
+.c1{grid-area:1/1/3/3}.c2{grid-area:1/3/2/4}.c3{grid-area:2/3/4/4}.c4{grid-area:3/1/4/3}
+.globe:before{filter:blur(14px)}
+.rail button{font-size:13px}
+/* explore rail: vertical line to the right of the photos, dots only (no labels) */
+.explore .rail{grid-area:3/3;justify-self:start;align-self:stretch;width:0;height:auto;margin:6px 0 6px 14px}
+.explore .rail:before,.explore .rail i{left:0;right:auto;top:0;bottom:0;width:1px;height:auto}
+.explore .rail i{transform-origin:top;transform:scaleY(var(--f,0))!important}
+.explore .rail button{left:0;top:calc(var(--p)*100%);width:30px;height:30px;padding:0;font-size:0;line-height:0;color:transparent;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+.explore .rail button:before{top:50%;left:50%;transform:translate(-50%,-50%)}
+/* school */
+.school{height:auto;min-height:100vh;min-height:100svh;padding:46px 0 0;align-items:stretch}
+.school .wrap{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:18px;min-height:calc(100vh - 46px);min-height:calc(100svh - 46px);padding-top:20px;padding-bottom:16px}
+.school h2{font-size:clamp(40px,12vw,58px);margin:12px 0 14px}
+.school .sub{font-size:14px;max-width:none}
+.gallery{flex:none;height:calc((100vh - 290px)*.7);height:calc((100svh - 290px)*.7);min-height:154px}
+.mosaic{gap:8px}.trk{gap:8px;padding-bottom:8px}
+.pic{border-radius:10px}
+.mosaic:hover .trk{animation-play-state:running}
+.hand{left:8px;top:2px;font-size:24px;filter:drop-shadow(0 0 6px var(--beige))}
+.hand svg{width:44px;height:22px;margin:0 0 0 22px}
+/* level: heading, lead, reader card, rail stacked inside one screen */
+.level .wrap{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;height:100%;padding-top:14px;padding-bottom:14px}
+.level .col{display:contents}
+.level h2{order:1;font-size:clamp(40px,12vw,52px);margin:0 0 10px}
+.level .lead{order:2;font-size:14.5px;max-width:none;margin:0 0 clamp(18px,3.4svh,30px)}
+.reader{order:3;padding:20px 18px;gap:clamp(16px,2.6svh,24px);border-radius:18px;margin:0 0 clamp(26px,4.6svh,44px)}
+.lvtxt p{font-size:clamp(14.5px,2.5svh,17px);line-height:1.5}
+.rbar{padding-top:clamp(16px,2.4svh,22px)}
+.level .btn{padding:11px 18px;font-size:13px}
+.level .rail{order:4;flex:none;margin:0}
+/* why */
+.feat em{font-size:34px}
+.feat div{font-size:13px;padding:0 10px}
+.feat strong{font-size:14px}
+/* reviews: title left, arrows right on one row */
+.reviews .wrap>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:end}
+.reviews .wrap>div:first-child>div:first-child{grid-column:1/-1}
+.reviews h2{margin:12px 0 0}
+.arr{margin-bottom:4px}
+.arr button{width:40px;height:40px;font-size:15px}
+.track{margin-right:calc(-1*var(--px));padding-right:var(--px)}
+.card q{font-size:15.5px}
+.nm b{font-size:13.5px}.nm span{font-size:11.5px}
+/* location */
+.loc p,.loc ul{font-size:13.5px}
+.loc .btn{padding:12px 20px;font-size:13px}
+.map{width:100%;margin:0;aspect-ratio:4/3}
+.map iframe{pointer-events:none}
+/* footer */
+footer{padding:32px 0 36px}
+.fn{font-size:13px}
+.soc a{width:40px;height:40px}
+}
+@media(max-width:350px){.rail button{font-size:11px}.info h2{font-size:36px}}
+@media(max-width:640px) and (max-height:540px){
+.level .wrap{padding-top:8px;padding-bottom:8px}
+.level h2{font-size:34px;margin-bottom:6px}.level .lead{font-size:13px;margin-bottom:12px}
+.reader{padding:14px;gap:10px;margin-bottom:14px}.lvtxt p{font-size:14px;line-height:1.45}
+.rbar{padding-top:10px}.level .btn{padding:9px 16px}
+.info h2{font-size:34px}.explore .wrap{--R:calc(100svh - 226px)}
+}
+html.stepping{touch-action:none}html.stepping .stage,html.stepping .stage *{pointer-events:none!important}
+</style>
+<script type="module">
+// 3D Earth (Three.js + real textures). Rotation is driven by window.EXP.g (set by the scroll script above).
+import*as T from 'three';
+const box=document.getElementById('globe');
+try{
+const B='asset/';
+const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio*1.5,3));
+const cam=new T.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,4.4);
+const sc=new T.Scene(),L=new T.TextureLoader(),ld=u=>new Promise((ok,no)=>L.load(u,ok,undefined,no));
+const W=r.capabilities.maxTextureSize>=4096?3840:1920,U='asset/',px=w=>U+'Whole_world.jpg';
+const [m,n,s,c]=await Promise.all([ld(px(W)).catch(()=>ld(px(1920))).catch(()=>ld(B+'earth_atmos_2048.jpg')),ld(B+'earth_normal_2048.jpg'),ld(B+'earth_specular_2048.jpg'),ld(B+'earth_clouds_1024.webp')]);
+const an=r.capabilities.getMaxAnisotropy();[m,n,s,c].forEach(x=>x.anisotropy=an);m.colorSpace=c.colorSpace=T.SRGBColorSpace;
+// roll (axis lean) > tilt (latitude) > earth (longitude)
+const roll=new T.Group(),tilt=new T.Group();roll.rotation.z=.26;roll.add(tilt);sc.add(roll);
+const earth=new T.Mesh(new T.SphereGeometry(1,128,128),new T.MeshPhongMaterial({map:m,normalMap:n,normalScale:new T.Vector2(.45,.45),specularMap:s,specular:new T.Color(0x445566),shininess:22}));
+const cl=new T.Mesh(new T.SphereGeometry(1.012,128,128),new T.MeshPhongMaterial({map:c,transparent:true,opacity:.8,depthWrite:false}));
+tilt.add(earth,cl);
+sc.add(new T.AmbientLight(0xffffff,.5));const d=new T.DirectionalLight(0xfff1dc,2.6);d.position.set(-3,2.2,3.5);sc.add(d);
+// USA, Germany, Iran, Japan (longitude, latitude in degrees)
+const S=[{lon:-96,lat:37},{lon:10,lat:50},{lon:53,lat:32.5},{lon:138,lat:36}],rad=Math.PI/180,mix=(a,b,t)=>a+(b-a)*t;
+// minimal location pins, stuck to the globe at each country (only the current one shows)
+const pinTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=160;const x=c.getContext('2d');
+x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=8;x.shadowOffsetY=2;
+x.beginPath();x.moveTo(64,148);x.bezierCurveTo(40,112,24,88,24,58);x.arc(64,58,40,Math.PI,2*Math.PI);x.bezierCurveTo(104,88,88,112,64,148);x.closePath();x.fillStyle='#fff';x.fill();
+x.shadowColor='transparent';x.beginPath();x.arc(64,58,14,0,2*Math.PI);x.fillStyle='#0F0F0F';x.fill();
+const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=an;return t})();
+const PW=.09,PH=.113,pins=S.map(s=>{const phi=(s.lon+180)*rad,th=(90-s.lat)*rad,R=1.03;
+const sp=new T.Sprite(new T.SpriteMaterial({map:pinTex,transparent:true,depthWrite:false}));
+sp.center.set(.5,.075);sp.renderOrder=2;sp.position.set(-R*Math.cos(phi)*Math.sin(th),R*Math.cos(th),R*Math.sin(phi)*Math.sin(th));earth.add(sp);return sp});
+const pose=g=>{
+const i=Math.min(S.length-2,Math.floor(g)),f=g-i,lon=mix(S[i].lon,S[i+1].lon,f),lat=mix(S[i].lat,S[i+1].lat,f);
+earth.rotation.y=-Math.PI/2-lon*rad;cl.rotation.y=earth.rotation.y*1.03;
+tilt.rotation.x=lat*rad;
+cam.position.z=4.4+.45*Math.sin(Math.PI*f);
+pins.forEach((p,i)=>{const v=Math.min(1,Math.max(0,1-(Math.abs(g-i)-.08)/.2)),e=v*v*(3-2*v),k=.55+.45*e;p.visible=e>.01;p.material.opacity=e;p.scale.set(PW*k,PH*k,1)})};
+let last=null;
+const size=()=>{const w=box.clientWidth;r.setSize(w,w);last=null};
+box.appendChild(r.domElement);size();addEventListener('resize',size);
+const loop=()=>{const g=(window.EXP&&window.EXP.g)||0;if(g!==last){last=g;pose(g);r.render(sc,cam)}requestAnimationFrame(loop)};
+loop();
+requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.querySelector('.gfb')?.remove(),1000)});
+}catch(e){console.warn('3D globe unavailable, showing fallback',e)}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+<a href="#top" class="logo" aria-label="ISIC home">ISIC</a>
+<nav id="nav" aria-label="Main"><a href="#courses">Courses</a><a href="#about">About</a><a href="#why">Why ISIC?</a><a href="#reviews">Reviews</a><a href="#location">Location</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="hero-l"><span class="pill">English Language School</span>
+<h1 class="serif">Learn English,<br>Live Bigger.</h1>
+<p>More than a language —<br>it’s a passport to new opportunities.</p>
+<button class="story" onclick="alert('Story video coming soon — placeholder.')"><span><svg class="i" data-i="play"></svg></span>Watch Our Story</button></div>
+<div class="hero-r"><img src="asset/header.webp" alt="Smiling young woman with headphones in front of a blue shape and Big Ben"></div>
+</div></section>
+
+<section class="countries" id="courses"><div class="wrap">
+<div class="cty"><div><img src="asset/france.webp" alt="Eiffel Tower"></div>France</div>
+<div class="cty"><div><img src="asset/germany.webp" alt="Brandenburg Gate"></div>Germany</div>
+<div class="cty"><div><img src="asset/amerca.webp" alt="Statue of Liberty"></div>USA</div>
+<div class="cty"><div><img src="asset/english.webp" alt="Big Ben, London"></div>England</div>
+<div class="cty"><div><img src="asset/arab.webp" alt="Arab landmark"></div>Arab</div>
+<div class="cty"><div><img src="asset/iran.webp" alt="Milad Tower"></div>Iran</div>
+</div></section>
+
+<section class="founder" id="about"><div class="wrap">
+<img  src="asset/man.webp" alt="Portrait of Mr. Reza Mohammadi, founder of ISIC">
+<div><div class="lbl">Our Founder</div>
+<h2>Mr. Reza Mohammadi</h2>
+<blockquote class="quote">“A new language<br>is a new way of seeing the world.”</blockquote>
+<div class="sig">Reza Mohammadi</div></div>
+</div></section>
+
+<section class="explore" id="explore"><div class="stage"><div class="wrap">
+<div class="col">
+<div class="info">
+<div class="on"><h2 class="serif">United States</h2><p>Skylines, bridges and yellow cabs.</p></div>
+<div><h2 class="serif">Germany</h2><p>Castles, cathedrals and the Brandenburg Gate.</p></div>
+<div><h2 class="serif">Iran</h2><p>Domes, mosques and the great squares of Isfahan.</p></div>
+<div><h2 class="serif">Japan</h2><p>Temples, torii gates and towers of light.</p></div>
+</div>
+<div class="collage">
+<div class="set on"><img class="c1" src="asset/us-1.jpg" alt="New York skyline with the Empire State Building" loading="lazy" referrerpolicy="no-referrer"><img class="c2" src="asset/us-2.jpg" alt="Brooklyn Bridge seen from Manhattan" loading="lazy" referrerpolicy="no-referrer"><img class="c3" src="asset/us-3.jpg" alt="Yellow New York taxi" loading="lazy" referrerpolicy="no-referrer"><img class="c4" src="asset/us-4.jpg" alt="Manhattan city buildings" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="set"><img class="c1" src="asset/de-1.jpg" alt="Neuschwanstein Castle in Bavaria" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="asset/de-2.jpg" alt="Cologne skyline seen from the Rodenkirchen Bridge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="asset/de-3.jpg" alt="Brandenburg Gate in Berlin at night" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="asset/de-4.jpg" alt="West facade of Cologne Cathedral" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
+<div class="set"><img class="c1" src="asset/ir-1.jpg" alt="Naqsh-e Jahan Square in Isfahan" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="asset/ir-2.jpg" alt="Shah Mosque in Isfahan" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="asset/ir-3.jpg" alt="Inside the Nasir al-Mulk Mosque in Shiraz" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="asset/ir-4.jpg" alt="Jameh Mosque of Isfahan" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
+<div class="set"><img class="c1" src="asset/jp-1.jpg" alt="Torii gate path at Fushimi Inari Shrine, Kyoto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="asset/jp-2.jpg" alt="Shinjuku skyscrapers with Mount Fuji, Tokyo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="asset/jp-3.jpg" alt="Kiyomizu-dera temple in Kyoto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="asset/jp-4.jpg" alt="Kinkaku-ji, the Golden Pavilion, in Kyoto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
+</div>
+<div class="rail" aria-label="Destinations"><i></i>
+<button style="--p:0" aria-label="United States">United States</button>
+<button style="--p:.3333" aria-label="Germany">Germany</button>
+<button style="--p:.6667" aria-label="Iran">Iran</button>
+<button style="--p:1" aria-label="Japan">Japan</button>
+</div>
+</div>
+<div class="globe" id="globe"><i class="gfb"></i></div>
+</div></div></section>
+
+<section class="why" id="why"><div class="wrap">
+<div><div style="font-size:12px;font-weight:500">Why ISIC?</div><h2>ISIC is different.</h2><i></i></div>
+<div class="feat">
+<div><em><svg class="i" data-i="chat"></svg></em><strong>Speaking First</strong>Use English from day one.</div>
+<div><em><svg class="i" data-i="users"></svg></em><strong>Small Groups</strong>More room to take part.</div>
+<div><em><svg class="i" data-i="globe"></svg></em><strong>Real-World English</strong>Learn language you can use.</div>
+<div><em><svg class="i" data-i="chart"></svg></em><strong>Visible Progress</strong>Know what comes next.</div>
+</div></div></section>
+
+<section class="school" id="school"><div class="wrap">
+<div class="copy">
+<div class="lbl">Our School</div>
+<h2 class="serif">Small rooms.<br><em>Big voices.</em></h2>
+<p class="sub">Friendly classes, real conversations and teachers who listen — a place where English stops being a subject and starts being yours.</p>
+</div>
+<div class="gallery">
+<div class="mosaic">
+<div class="cl" style="--t:44s;--d:.1s"><div class="trk">
+<figure class="pic" style="--a:3/4"><img src="asset/school-1.jpg" alt="Teacher at the whiteboard with a group of students" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:1/1"><img src="asset/school-2.jpg" alt="Two women studying together at a table" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+</div></div>
+<div class="cl dn" style="--t:52s;--d:.22s"><div class="trk">
+<figure class="pic" style="--a:4/5"><img src="asset/school-3.jpg" alt="Colourful speech bubbles on a wall" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:3/4"><img src="asset/school-4.jpg" alt="Students studying together at a long table" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:4/5" aria-hidden="true"><img src="asset/school-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:4/5" aria-hidden="true"><img src="asset/school-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+</div></div>
+<div class="cl" style="--t:38s;--d:.34s"><div class="trk">
+<figure class="pic" style="--a:1/1"><img src="asset/school-5.jpg" alt="Diverse group of students gathered around a laptop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:3/4"><img src="asset/school-6.jpg" alt="Teacher speaking to students in a classroom" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-5.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-6.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-5.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-6.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+</div></div>
+</div>
+<div class="hand" style="--d:.7s">say hello!<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 24C16 4 38 3 56 14M56 14l-10-1M56 14l-5 9"/></svg></div>
+</div>
+</div></section>
+
+<section class="level" id="level"><div class="stage"><div class="wrap">
+<div class="col">
+<h2 class="serif">Find Your Level</h2>
+<p class="lead">If you can read the text on the right, your level is <b id="lvNow">A1</b>.</p>
+<div class="rail" aria-label="Levels"><i></i>
+<button style="--p:0" aria-label="Levels A1 to A2">A1–A2</button>
+<button style="--p:.5" aria-label="Levels B1 to B2">B1–B2</button>
+<button style="--p:1" aria-label="Levels C1 to C2">C1–C2</button>
+</div>
+</div>
+<div class="reader">
+<div class="lvtxt">
+<p class="on">My name is Sara. I am from Tehran. I live with my family. I have a cat. I like tea, and I like books.</p>
+<p>I have been learning English for two years, and now I can follow most conversations about work and travel. When I don’t know a word, I try to explain it in a different way. Last summer, I booked a hotel online and spoke to the receptionist without any help.</p>
+<p>What distinguishes fluent speakers is not an enormous vocabulary but the ease with which they adjust their tone, soften a bold claim, or rephrase an idea when a listener looks puzzled. Such flexibility rarely comes from textbooks alone; it grows out of sustained, purposeful exposure to authentic language.</p>
+</div>
+<div class="rbar"><button class="btn" id="speak" type="button" aria-label="Listen to the text"><svg class="i s1" data-i="speaker"></svg><svg class="i s2" data-i="stop"></svg><span>Listen</span></button><em class="lv" id="lvChip">A1</em></div>
+</div>
+</div></div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+<div><div style="font-size:12px;font-weight:500">Real Stories</div>
+<h2 class="serif">What Our Students Say</h2>
+<div class="arr"><button id="prev" aria-label="Previous"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button id="next" aria-label="Next"><svg class="i" data-i="arrow"></svg></button></div></div>
+<div class="track" id="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Student reviews">
+<article class="card"><q>ISIC changed the way I see English. Now I can speak with confidence!</q><div class="who"><img src="asset/user-1.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Sara Ahmadi</b><span>Student</span></div><em class="lv">A2</em></div></article>
+<article class="card"><q>The teachers are amazing and the classes are really interactive.</q><div class="who"><img src="asset/user-2.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Amir Rahimi</b><span>Student</span></div><em class="lv">B1</em></div></article>
+<article class="card"><q>Finally, an English school that truly cares!</q><div class="who"><img src="asset/user-3.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Neda Karimi</b><span>Student</span></div><em class="lv">B2</em></div></article>
+<article class="card"><q>I started from zero and now I can hold a real conversation.</q><div class="who"><img src="asset/user-4.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Mina Hosseini</b><span>Student</span></div><em class="lv">A1</em></div></article>
+<article class="card"><q>Small groups mean I actually get to speak in every class.</q><div class="who"><img src="asset/user-5.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Hamid Sadeghi</b><span>Student</span></div><em class="lv">B1</em></div></article>
+<article class="card"><q>The level check showed me exactly what to work on next.</q><div class="who"><img src="asset/user-6.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Leila Mirzaei</b><span>Student</span></div><em class="lv">B2</em></div></article>
+<article class="card"><q>Real-life topics make English feel useful from the first week.</q><div class="who"><img src="asset/user-7.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Pouya Karimi</b><span>Student</span></div><em class="lv">IELTS</em></div></article>
+</div></div></section>
+
+<section class="loc" id="location"><div class="wrap">
+<div><div class="lbl">Our Location</div>
+<h2>Find Us.</h2><p>Visit our school and start your journey today.</p>
+<ul><li><svg class="i" data-i="clock"></svg>Mon – Sat: 8 AM – 9 PM</li><li><svg class="i" data-i="phone"></svg>021-1234-5678</li><li><svg class="i" data-i="ig"></svg>@isic.school</li></ul>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Eiffel+Tower%2C+Paris" target="_blank" rel="noopener">View on Google Maps <svg class="i" data-i="arrow"></svg></a>
+</div>
+<div class="map"><iframe title="Google Maps — Eiffel Tower, Paris" src="https://maps.google.com/maps?q=Eiffel%20Tower%2C%20Paris&amp;z=15&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fl"><span class="logo">ISIC</span>A wider world starts with a word.</div>
+<nav class="fn" aria-label="Footer" style="position:static;display:flex;flex-direction:row;padding:0;border:0;background:none;color:#fff"><a href="#courses" style="border:0;padding:0">Courses</a><a href="#about" style="border:0;padding:0">About</a><a href="#why" style="border:0;padding:0">Why ISIC?</a><a href="#reviews" style="border:0;padding:0">Reviews</a><a href="#location" style="border:0;padding:0">Location</a></nav>
+<div class="soc"><a href="#" aria-label="Instagram"><svg class="i" data-i="ig"></svg></a><a href="#" aria-label="Telegram"><svg class="i" data-i="send"></svg></a><a href="#" aria-label="YouTube"><svg class="i" data-i="yt"></svg></a><a href="#" aria-label="LinkedIn"><svg class="i" data-i="in"></svg></a></div>
+</div></footer>
+
+<script>
+const P={arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',play:'<path d="M6 3l14 9-14 9z"/>',chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',users:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/>',chart:'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',yt:'<path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 50 50 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 50 50 0 0 1-16.2 0A2 2 0 0 1 2.5 17zM10 15l5-3-5-3z"/>',in:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 4a2 2 0 1 0 0 .01z"/>',speaker:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>'};
+document.querySelectorAll('svg[data-i]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.innerHTML=P[s.dataset.i]});
+// Reviews carousel: endless loop (cloned cards at both ends, silent reposition when a clone is reached),
+// exactly one review per swipe / drag / trackpad gesture / arrow click.
+(()=>{
+const tr=document.getElementById('track'),orig=[...tr.querySelectorAll('.card')],N=orig.length;
+if(N<2)return;
+const C=4,DUR=480,tk=document.createElement('div');tk.className='tk';
+const prep=c=>{c.querySelectorAll('img').forEach(i=>{i.loading='eager';i.draggable=false});return c};
+const mk=c=>{const n=prep(c.cloneNode(true));n.setAttribute('aria-hidden','true');return n};
+for(let k=-C;k<0;k++)tk.appendChild(mk(orig[((k%N)+N)%N]));
+orig.forEach(c=>tk.appendChild(prep(c)));
+for(let k=0;k<C;k++)tk.appendChild(mk(orig[k%N]));
+tr.appendChild(tk);tr.classList.add('tk-on');
+let pos=C,st=0,busy=false,pend=0,tm=0;
+const setX=(x,anim)=>{tk.classList.toggle('anim',!!anim);tk.style.transform='translate3d('+x+'px,0,0)';
+// silent jumps must be committed to the screen NOW: otherwise a move queued in the same task starts its
+// transition from the old (clone) position and visibly sweeps back through the whole list
+if(!anim)void tk.offsetWidth};
+const base=()=>-pos*st;
+const measure=()=>{const g=parseFloat(getComputedStyle(tk).columnGap)||16;st=orig[0].getBoundingClientRect().width+g};
+// when a clone is on screen, jump (invisibly) to the identical real card
+const done=()=>{if(!busy)return;clearTimeout(tm);
+if(pos>=C+N)pos-=N;else if(pos<C)pos+=N;
+setX(base(),false);busy=false;
+if(pend){const d=pend;pend=0;go(d,true)}};
+const go=(d,queue)=>{
+if(busy){if(queue)pend=d;return}
+busy=true;void tk.offsetWidth;pos+=d;setX(base(),true);
+clearTimeout(tm);tm=setTimeout(done,DUR+120)};
+tk.addEventListener('transitionend',e=>{if(e.target===tk&&e.propertyName==='transform')done()});
+const snapBack=()=>{busy=true;setX(base(),true);clearTimeout(tm);tm=setTimeout(done,DUR+120)};
+// arrows + keyboard
+document.getElementById('next').onclick=()=>go(1,true);
+document.getElementById('prev').onclick=()=>go(-1,true);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1,true)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1,true)}});
+// finger / mouse drag: follows the pointer, but never moves more than one card
+let down=false,moved=false,pid=null,sx=0,sy=0,dx=0,lx=0,lt=0,vx=0;
+tr.addEventListener('pointerdown',e=>{
+if(busy||(e.pointerType==='mouse'&&e.button!==0))return;
+down=true;moved=false;pid=e.pointerId;sx=lx=e.clientX;sy=e.clientY;lt=e.timeStamp;vx=0;dx=0});
+tr.addEventListener('pointermove',e=>{
+if(!down||e.pointerId!==pid)return;
+const mx=e.clientX-sx,my=e.clientY-sy;
+if(!moved){if(Math.abs(mx)<6&&Math.abs(my)<6)return;if(Math.abs(my)>Math.abs(mx)){down=false;return}
+moved=true;tr.classList.add('drag');try{tr.setPointerCapture(pid)}catch(_){}}
+const dt=e.timeStamp-lt;if(dt>0)vx=(e.clientX-lx)/dt;lx=e.clientX;lt=e.timeStamp;
+dx=Math.max(-st,Math.min(st,mx));setX(base()+dx,false)});
+const end=cancel=>e=>{
+if(!down||e.pointerId!==pid)return;down=false;tr.classList.remove('drag');
+if(!moved)return;moved=false;
+const th=Math.min(60,st*.18);
+let d=0;if(!cancel){if(Math.abs(dx)>th)d=dx<0?1:-1;else if(Math.abs(vx)>.35)d=vx<0?1:-1}
+if(d)go(d);else snapBack()};
+tr.addEventListener('pointerup',end(false));tr.addEventListener('pointercancel',end(true));
+// horizontal trackpad / shift+wheel: one card per gesture (inertia tail is ignored until the wheel goes quiet)
+let acc=0,lock=false,wt=0;
+tr.addEventListener('wheel',e=>{
+if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return; // vertical scroll goes to the page
+e.preventDefault();
+clearTimeout(wt);wt=setTimeout(()=>{lock=false;acc=0},140);
+if(lock)return;
+acc+=e.deltaX;
+if(Math.abs(acc)>=24){lock=true;go(acc>0?1:-1);acc=0}},{passive:false});
+// layout changes (window resize, 3 → 2 → 1 cards per view)
+const relayout=()=>{clearTimeout(tm);busy=false;pend=0;if(pos>=C+N)pos-=N;else if(pos<C)pos+=N;measure();setX(base(),false)};
+if('ResizeObserver' in window)new ResizeObserver(relayout).observe(tr);else addEventListener('resize',relayout);
+measure();setX(base(),false);
+})();
+</script>
+<script>
+// Pinned explore section: scroll drives the globe and the photo sets.
+(()=>{
+const sec=document.getElementById('explore'),stage=sec.querySelector('.stage'),
+sets=[...sec.querySelectorAll('.set')],txt=[...sec.querySelectorAll('.info>div')],
+tabs=[...sec.querySelectorAll('.rail button')],fill=sec.querySelector('.rail i'),
+N=sets.length,W=.22,E=window.EXP={g:0},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+// g runs 0..N-1: holds on each country, eased turns in between
+const gOf=T=>{let g=0;for(let k=1;k<N;k++)g+=ss((T-(k-W))/(2*W));return g};
+const pinTop=()=>parseFloat(getComputedStyle(stage).top)||0;
+const prog=()=>{const r=sec.getBoundingClientRect(),range=sec.offsetHeight-stage.offsetHeight;return Math.min(1,Math.max(0,(pinTop()-r.top)/range))};
+let cur=gOf(prog()*N),act=-2;
+const show=a=>{if(a===act)return;act=a;sets.forEach((s,i)=>s.classList.toggle('on',i===a));txt.forEach((s,i)=>s.classList.toggle('on',i===a))};
+const frame=()=>{
+const tgt=gOf(prog()*N);
+cur=calm?tgt:cur+(tgt-cur)*.09;if(Math.abs(tgt-cur)<.0004)cur=tgt;
+E.g=cur;
+const n=Math.round(cur);
+if(act>=0&&Math.abs(cur-act)<.36){}else if(Math.abs(cur-n)<.26)show(n);else show(-1);
+fill.style.transform='scaleX('+cur/(N-1)+')';fill.style.setProperty('--f',cur/(N-1));
+tabs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('done',i<=cur+.01);i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+requestAnimationFrame(frame)};
+show(Math.round(cur));frame();
+// ---- Step-by-step control: one gesture = exactly one country, never rests between two ----
+const docEl=document.documentElement;
+let busy=false,lockT=0,unlockAt=0,rest=0,raf=0,lastW=0,lastDir=0,swallow=false,outside=false,touching=false,sdir=1,lastY=scrollY,idle=0;
+const clampI=v=>Math.min(N-1,Math.max(0,v));
+rest=clampI(Math.floor(prog()*N)); // the step the page is resting on
+// where the scroll position sits in the middle of country i's hold
+const centerY=i=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+((i+.5)/N)*range)};
+// true while the stage is stuck to the screen
+const pinned=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top<=t+2&&r.bottom>=t+stage.offsetHeight-2};
+// is T resting on a country (hold) and not in the turn between two countries?
+const inHold=T=>{const c=clampI(Math.floor(T));return(c===0||T-c>=W)&&(c===N-1||c+1-T>=W)};
+// target country for a move in direction d (+1 next, -1 previous); -1 = no target (first/last step: let the page scroll normally)
+const stepFor=(T,d)=>{
+const c=clampI(Math.floor(T));let t;
+if(inHold(T))t=c+d;else t=d>0?Math.floor(T+.5):Math.ceil(T-.5)-1;
+return t>=0&&t<=N-1?t:-1};
+const ease=k=>.5*k+.5*(1-Math.cos(Math.PI*k))/2;
+// while the page moves from one step to the next, scrolling and touch are locked (wheel, touch, keys, taps)
+const lock=on=>{if(!on&&busy)unlockAt=performance.now();busy=on;docEl.classList.toggle('stepping',on)};
+const settle=()=>{rest=clampI(Math.floor(prog()*N))};
+const animateTo=(y,dur)=>{
+cancelAnimationFrame(raf);clearTimeout(lockT);
+const y0=scrollY,dy=y-y0;
+if(Math.abs(dy)<1){lock(false);docEl.style.scrollBehavior='';settle();return}
+if(calm){docEl.style.scrollBehavior='auto';scrollTo(0,y);docEl.style.scrollBehavior='';lock(false);settle();return}
+lock(true);docEl.style.scrollBehavior='auto';
+const t0=performance.now();
+const f=now=>{const k=Math.min(1,(now-t0)/dur);scrollTo(0,Math.round(y0+dy*ease(k)));
+if(k<1)raf=requestAnimationFrame(f);else{docEl.style.scrollBehavior='';settle();lockT=setTimeout(()=>lock(false),120)}};
+raf=requestAnimationFrame(f)};
+const goTo=(i,dur)=>animateTo(centerY(i),dur||1300);
+const cStep=()=>clampI(Math.floor(prog()*N));
+
+// ---- Entry gate: a fast fling must never carry the page through several countries ----
+// zone: -1 = the section is still ahead (we are above it), 0 = pinned, 1 = we are already past it
+const zone=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top>t+2?-1:(r.bottom<t+stage.offsetHeight-2?1:0)};
+const yOfT=T=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+(T/N)*range)};
+const limA=1-W-.03,limB=N-1+W+.03; // inside the hold of the first country / of the last country
+let zPrev=zone(),gate=0,bypass=false,sbDrag=false;
+const jumpTo=y=>{docEl.style.scrollBehavior='auto';scrollTo(0,y);docEl.style.scrollBehavior='';lastY=scrollY;zPrev=zone()};
+// deliberate long jumps (menu links, Home/End, dragging the scrollbar) are allowed to pass through
+const allow=()=>{bypass=true;gate=0};
+const guard=()=>{
+const z=zone();
+if(busy||bypass||sbDrag){gate=0;zPrev=z;if(!busy&&z===0)settle();return}
+if(z!==zPrev){gate=zPrev===-1?-1:zPrev===1?1:0;if(gate)rest=gate<0?0:N-1}
+zPrev=z;
+if(gate&&gate!==z){
+const T=prog()*N;
+if(gate===-1){if(z===1||T>limA)jumpTo(yOfT(limA))}
+else{if(z===-1||T<limB)jumpTo(yOfT(limB))}
+return}
+if(gate===z)gate=0;
+// inertia / drag that is not a step: never travel more than one step away from where the page was resting
+if(z===0){const T=prog()*N;
+if(rest>0&&T<rest-.5)jumpTo(yOfT(rest-.5));
+else if(rest<N-1&&T>rest+1.5)jumpTo(yOfT(rest+1.5))}};
+addEventListener('click',e=>{if(busy){e.preventDefault();e.stopImmediatePropagation();return}const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)allow()},true);
+addEventListener('keydown',e=>{if(!busy&&(e.key==='Home'||e.key==='End'))allow();sbDrag=false},true);
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(e.clientX>=docEl.clientWidth||e.clientY>=docEl.clientHeight)){sbDrag=true;allow()}},true);
+['pointerup','pointercancel','mouseup','blur'].forEach(n=>addEventListener(n,()=>{sbDrag=false}));
+
+// mouse wheel / trackpad
+addEventListener('wheel',e=>{
+if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+const dy=e.deltaY;if(Math.abs(dy)<1)return;
+const d=dy>0?1:-1,now=performance.now(),gap=now-lastW;
+// a new gesture = a pause in the wheel events, or a clear change of direction
+const fresh=gap>140||(d!==lastDir&&Math.abs(dy)>=10);
+lastW=now;lastDir=d;
+// locked while moving: the whole gesture is eaten, also what is left of it after the move has ended
+if(busy||now-unlockAt<250){e.preventDefault();swallow=true;return}
+const p=pinned();
+if(fresh){swallow=false;outside=!p}
+if(!p)return;
+if(!fresh){if(swallow||outside)e.preventDefault();return}
+const tg=stepFor(prog()*N,d);
+if(tg<0)return;
+e.preventDefault();swallow=true;goTo(tg)
+},{passive:false});
+
+// touch: one swipe = one step
+let ty=0,tmode=0,tfired=false,tOut=false;
+addEventListener('touchstart',e=>{touching=true;sbDrag=false;ty=e.touches[0].clientY;tmode=0;tfired=false;tOut=!pinned();
+// a touch that starts while the page is moving does nothing at all (no scroll, no tap, no step afterwards)
+if(busy){tmode=1;tfired=true;if(e.cancelable)e.preventDefault()}},{passive:false});
+addEventListener('touchmove',e=>{
+if(busy){if(e.cancelable)e.preventDefault();return}
+if(!pinned())return;
+// the swipe started outside the section: it only brings us in, the next swipe makes the first step
+if(tOut){if(e.cancelable)e.preventDefault();return}
+const dy=ty-e.touches[0].clientY;
+if(tmode===0){
+if(Math.abs(dy)<1)return;
+tmode=(busy||stepFor(prog()*N,dy>0?1:-1)>=0)?1:2}
+if(tmode===2){
+// the swipe first pointed to "leave the section" but then turned towards a step: take it over
+if(!tfired&&Math.abs(dy)>=28){const tg=stepFor(prog()*N,dy>0?1:-1);if(tg>=0){tmode=1;tfired=true;if(e.cancelable)e.preventDefault();goTo(tg)}}
+return}
+if(e.cancelable)e.preventDefault();
+if(!tfired&&!busy&&Math.abs(dy)>=28){
+const tg=stepFor(prog()*N,dy>0?1:-1);tfired=true;if(tg>=0)goTo(tg)}
+},{passive:false});
+const tEnd=()=>{touching=false};
+addEventListener('touchend',tEnd,{passive:true});addEventListener('touchcancel',tEnd,{passive:true});
+
+// keyboard
+addEventListener('keydown',e=>{
+if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+const tg0=e.target&&e.target.tagName;
+if(/^(INPUT|TEXTAREA|SELECT)$/.test(tg0)||(e.target&&e.target.isContentEditable))return;
+let d=0;
+if(e.key==='ArrowDown'||e.key==='PageDown')d=1;
+else if(e.key==='ArrowUp'||e.key==='PageUp')d=-1;
+else if(e.key===' '&&!/^(BUTTON|A)$/.test(tg0))d=e.shiftKey?-1:1;
+if(busy&&(d||e.key==='Home'||e.key==='End')){e.preventDefault();return}
+if(!d||!pinned())return;
+const tg=stepFor(prog()*N,d);
+if(tg<0)return;
+e.preventDefault();goTo(tg)});
+
+// safety net (scrollbar drag, inertia, anything else): if scrolling stops between two countries, finish the move in the direction the user was going
+addEventListener('scroll',()=>{
+guard();
+const y=scrollY;if(y!==lastY){sdir=y>lastY?1:-1;lastY=y}
+clearTimeout(idle);idle=setTimeout(()=>{
+if(!touching&&performance.now()-lastW>200){gate=0;if(!sbDrag)bypass=false}
+if(busy||touching||performance.now()-lastW<160||!pinned())return;
+const T=prog()*N;if(inHold(T)){settle();return}
+const tg=stepFor(T,sdir);if(tg>=0)goTo(tg,800)},170)},{passive:true});
+
+// clicking a destination: glide to the middle of its hold
+tabs.forEach((b,i)=>b.onclick=()=>{
+const from=cStep();goTo(i,1300+250*Math.max(0,Math.abs(i-from)-1))});
+})();
+</script>
+<script>
+// School section: photos and copy rise in when the section comes into view.
+(()=>{const sec=document.getElementById('school');if(!('IntersectionObserver' in window))return;sec.classList.add('rev');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){sec.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(sec)})();
+</script>
+<script>
+// Pinned level section: scroll moves through A1–A2, B1–B2, C1–C2, the page stays put and the text changes.
+(()=>{
+const sec=document.getElementById('level'),stage=sec.querySelector('.stage'),
+txt=[...sec.querySelectorAll('.lvtxt p')],tabs=[...sec.querySelectorAll('.rail button')],fill=sec.querySelector('.rail i'),
+now=document.getElementById('lvNow'),chip=document.getElementById('lvChip'),btn=document.getElementById('speak'),lab=btn.querySelector('span'),
+names=tabs.map(b=>b.textContent.trim()),synth=window.speechSynthesis,
+N=txt.length,W=.22,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const gOf=T=>{let g=0;for(let k=1;k<N;k++)g+=ss((T-(k-W))/(2*W));return g};
+const pinTop=()=>parseFloat(getComputedStyle(stage).top)||0;
+const prog=()=>{const r=sec.getBoundingClientRect(),range=sec.offsetHeight-stage.offsetHeight;return Math.min(1,Math.max(0,(pinTop()-r.top)/range))};
+let cur=gOf(prog()*N),act=-2,cu=null;
+// wrap every word so it can be coloured while it is read
+const WD=txt.map(p=>{const t=p.textContent;let h='',last=0;const st=[];t.replace(/\S+/g,(w,i)=>{h+=t.slice(last,i)+'<span class="w">'+w+'</span>';st.push(i);last=i+w.length;return w});h+=t.slice(last);p.innerHTML=h;return{st,el:[...p.querySelectorAll('.w')]}});
+let hl=-1,timer=0;
+const clearHl=()=>{clearTimeout(timer);hl=-1;WD.forEach(o=>o.el.forEach(e=>e.classList.remove('say')))};
+const markTo=(k,i)=>{const e=WD[i].el;k=Math.min(k,e.length-1);if(k<=hl)return;if(hl>=0)e[hl].classList.remove('say');e[k].classList.add('say');hl=k};
+const wordAt=(i,ci)=>{const st=WD[i].st;let k=0;while(k+1<st.length&&st[k+1]<=ci)k++;return k};
+// text to speech: reads the passage that is on screen
+const stopSpeech=()=>{cu=null;clearHl();if(synth)synth.cancel();btn.classList.remove('play');lab.textContent='Listen'};
+btn.onclick=()=>{
+if(!synth)return;
+if(btn.classList.contains('play')){stopSpeech();return}
+const i=act>=0?act:Math.round(cur);
+synth.cancel();
+const u=new SpeechSynthesisUtterance(txt[i].textContent.trim());
+u.lang='en-US';u.rate=.92;
+const vs=synth.getVoices(),v=vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;
+const end=()=>{if(cu===u){cu=null;clearHl();btn.classList.remove('play');lab.textContent='Listen'}};
+u.onend=end;u.onerror=end;cu=u;
+let got=false,k=0;const st=WD[i].st;
+u.onboundary=e=>{if(cu!==u||(e.name&&e.name!=='word'))return;got=true;markTo(wordAt(i,e.charIndex),i)};
+// some voices send no word events: then estimate the timing instead
+const tick=()=>{if(cu!==u||got)return;markTo(k,i);k++;if(k<st.length)timer=setTimeout(tick,(st[k]-st[k-1])*72/u.rate)};
+u.onstart=()=>{if(cu!==u)return;clearTimeout(timer);timer=setTimeout(()=>{if(!got)tick()},500)};
+clearHl();btn.classList.add('play');lab.textContent='Stop';synth.speak(u)};
+if(!synth){btn.disabled=true;btn.title='Speech is not supported in this browser'}
+const show=a=>{if(a===act)return;act=a;txt.forEach((p,i)=>p.classList.toggle('on',i===a));if(a>=0)now.textContent=chip.textContent=names[a];stopSpeech()};
+const frame=()=>{
+const tgt=gOf(prog()*N);
+cur=calm?tgt:cur+(tgt-cur)*.09;if(Math.abs(tgt-cur)<.0004)cur=tgt;
+const n=Math.round(cur);
+if(act>=0&&Math.abs(cur-act)<.36){}else if(Math.abs(cur-n)<.26)show(n);else show(-1);
+fill.style.transform='scaleX('+cur/(N-1)+')';
+tabs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('done',i<=cur+.01);i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
+requestAnimationFrame(frame)};
+show(Math.round(cur));frame();
+// ---- Step-by-step control: one gesture = exactly one level, never rests between two ----
+const docEl=document.documentElement;
+let busy=false,lockT=0,unlockAt=0,rest=0,raf=0,lastW=0,lastDir=0,swallow=false,outside=false,touching=false,sdir=1,lastY=scrollY,idle=0;
+const clampI=v=>Math.min(N-1,Math.max(0,v));
+rest=clampI(Math.floor(prog()*N)); // the step the page is resting on
+// where the scroll position sits in the middle of country i's hold
+const centerY=i=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+((i+.5)/N)*range)};
+// true while the stage is stuck to the screen
+const pinned=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top<=t+2&&r.bottom>=t+stage.offsetHeight-2};
+// is T resting on a country (hold) and not in the turn between two countries?
+const inHold=T=>{const c=clampI(Math.floor(T));return(c===0||T-c>=W)&&(c===N-1||c+1-T>=W)};
+// target country for a move in direction d (+1 next, -1 previous); -1 = no target (first/last step: let the page scroll normally)
+const stepFor=(T,d)=>{
+const c=clampI(Math.floor(T));let t;
+if(inHold(T))t=c+d;else t=d>0?Math.floor(T+.5):Math.ceil(T-.5)-1;
+return t>=0&&t<=N-1?t:-1};
+const ease=k=>.5*k+.5*(1-Math.cos(Math.PI*k))/2;
+// while the page moves from one step to the next, scrolling and touch are locked (wheel, touch, keys, taps)
+const lock=on=>{if(!on&&busy)unlockAt=performance.now();busy=on;docEl.classList.toggle('stepping',on)};
+const settle=()=>{rest=clampI(Math.floor(prog()*N))};
+const animateTo=(y,dur)=>{
+cancelAnimationFrame(raf);clearTimeout(lockT);
+const y0=scrollY,dy=y-y0;
+if(Math.abs(dy)<1){lock(false);docEl.style.scrollBehavior='';settle();return}
+if(calm){docEl.style.scrollBehavior='auto';scrollTo(0,y);docEl.style.scrollBehavior='';lock(false);settle();return}
+lock(true);docEl.style.scrollBehavior='auto';
+const t0=performance.now();
+const f=now=>{const k=Math.min(1,(now-t0)/dur);scrollTo(0,Math.round(y0+dy*ease(k)));
+if(k<1)raf=requestAnimationFrame(f);else{docEl.style.scrollBehavior='';settle();lockT=setTimeout(()=>lock(false),120)}};
+raf=requestAnimationFrame(f)};
+const goTo=(i,dur)=>animateTo(centerY(i),dur||1300);
+const cStep=()=>clampI(Math.floor(prog()*N));
+
+// ---- Entry gate: a fast fling must never carry the page through several countries ----
+// zone: -1 = the section is still ahead (we are above it), 0 = pinned, 1 = we are already past it
+const zone=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top>t+2?-1:(r.bottom<t+stage.offsetHeight-2?1:0)};
+const yOfT=T=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+(T/N)*range)};
+const limA=1-W-.03,limB=N-1+W+.03; // inside the hold of the first country / of the last country
+let zPrev=zone(),gate=0,bypass=false,sbDrag=false;
+const jumpTo=y=>{docEl.style.scrollBehavior='auto';scrollTo(0,y);docEl.style.scrollBehavior='';lastY=scrollY;zPrev=zone()};
+// deliberate long jumps (menu links, Home/End, dragging the scrollbar) are allowed to pass through
+const allow=()=>{bypass=true;gate=0};
+const guard=()=>{
+const z=zone();
+if(busy||bypass||sbDrag){gate=0;zPrev=z;if(!busy&&z===0)settle();return}
+if(z!==zPrev){gate=zPrev===-1?-1:zPrev===1?1:0;if(gate)rest=gate<0?0:N-1}
+zPrev=z;
+if(gate&&gate!==z){
+const T=prog()*N;
+if(gate===-1){if(z===1||T>limA)jumpTo(yOfT(limA))}
+else{if(z===-1||T<limB)jumpTo(yOfT(limB))}
+return}
+if(gate===z)gate=0;
+// inertia / drag that is not a step: never travel more than one step away from where the page was resting
+if(z===0){const T=prog()*N;
+if(rest>0&&T<rest-.5)jumpTo(yOfT(rest-.5));
+else if(rest<N-1&&T>rest+1.5)jumpTo(yOfT(rest+1.5))}};
+addEventListener('click',e=>{if(busy){e.preventDefault();e.stopImmediatePropagation();return}const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)allow()},true);
+addEventListener('keydown',e=>{if(!busy&&(e.key==='Home'||e.key==='End'))allow();sbDrag=false},true);
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(e.clientX>=docEl.clientWidth||e.clientY>=docEl.clientHeight)){sbDrag=true;allow()}},true);
+['pointerup','pointercancel','mouseup','blur'].forEach(n=>addEventListener(n,()=>{sbDrag=false}));
+
+// mouse wheel / trackpad
+addEventListener('wheel',e=>{
+if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+const dy=e.deltaY;if(Math.abs(dy)<1)return;
+const d=dy>0?1:-1,now=performance.now(),gap=now-lastW;
+// a new gesture = a pause in the wheel events, or a clear change of direction
+const fresh=gap>140||(d!==lastDir&&Math.abs(dy)>=10);
+lastW=now;lastDir=d;
+// locked while moving: the whole gesture is eaten, also what is left of it after the move has ended
+if(busy||now-unlockAt<250){e.preventDefault();swallow=true;return}
+const p=pinned();
+if(fresh){swallow=false;outside=!p}
+if(!p)return;
+if(!fresh){if(swallow||outside)e.preventDefault();return}
+const tg=stepFor(prog()*N,d);
+if(tg<0)return;
+e.preventDefault();swallow=true;goTo(tg)
+},{passive:false});
+
+// touch: one swipe = one step
+let ty=0,tmode=0,tfired=false,tOut=false;
+addEventListener('touchstart',e=>{touching=true;sbDrag=false;ty=e.touches[0].clientY;tmode=0;tfired=false;tOut=!pinned();
+// a touch that starts while the page is moving does nothing at all (no scroll, no tap, no step afterwards)
+if(busy){tmode=1;tfired=true;if(e.cancelable)e.preventDefault()}},{passive:false});
+addEventListener('touchmove',e=>{
+if(busy){if(e.cancelable)e.preventDefault();return}
+if(!pinned())return;
+// the swipe started outside the section: it only brings us in, the next swipe makes the first step
+if(tOut){if(e.cancelable)e.preventDefault();return}
+const dy=ty-e.touches[0].clientY;
+if(tmode===0){
+if(Math.abs(dy)<1)return;
+tmode=(busy||stepFor(prog()*N,dy>0?1:-1)>=0)?1:2}
+if(tmode===2){
+// the swipe first pointed to "leave the section" but then turned towards a step: take it over
+if(!tfired&&Math.abs(dy)>=28){const tg=stepFor(prog()*N,dy>0?1:-1);if(tg>=0){tmode=1;tfired=true;if(e.cancelable)e.preventDefault();goTo(tg)}}
+return}
+if(e.cancelable)e.preventDefault();
+if(!tfired&&!busy&&Math.abs(dy)>=28){
+const tg=stepFor(prog()*N,dy>0?1:-1);tfired=true;if(tg>=0)goTo(tg)}
+},{passive:false});
+const tEnd=()=>{touching=false};
+addEventListener('touchend',tEnd,{passive:true});addEventListener('touchcancel',tEnd,{passive:true});
+
+// keyboard
+addEventListener('keydown',e=>{
+if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+const tg0=e.target&&e.target.tagName;
+if(/^(INPUT|TEXTAREA|SELECT)$/.test(tg0)||(e.target&&e.target.isContentEditable))return;
+let d=0;
+if(e.key==='ArrowDown'||e.key==='PageDown')d=1;
+else if(e.key==='ArrowUp'||e.key==='PageUp')d=-1;
+else if(e.key===' '&&!/^(BUTTON|A)$/.test(tg0))d=e.shiftKey?-1:1;
+if(busy&&(d||e.key==='Home'||e.key==='End')){e.preventDefault();return}
+if(!d||!pinned())return;
+const tg=stepFor(prog()*N,d);
+if(tg<0)return;
+e.preventDefault();goTo(tg)});
+
+// safety net (scrollbar drag, inertia, anything else): if scrolling stops between two countries, finish the move in the direction the user was going
+addEventListener('scroll',()=>{
+guard();
+const y=scrollY;if(y!==lastY){sdir=y>lastY?1:-1;lastY=y}
+clearTimeout(idle);idle=setTimeout(()=>{
+if(!touching&&performance.now()-lastW>200){gate=0;if(!sbDrag)bypass=false}
+if(busy||touching||performance.now()-lastW<160||!pinned())return;
+const T=prog()*N;if(inHold(T)){settle();return}
+const tg=stepFor(T,sdir);if(tg>=0)goTo(tg,800)},170)},{passive:true});
+
+// clicking a level: glide to the middle of its hold
+tabs.forEach((b,i)=>b.onclick=()=>{
+const from=cStep();goTo(i,1300+250*Math.max(0,Math.abs(i-from)-1))});
+})();
+</script>
+</body></html>
