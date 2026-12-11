@@ -1,16 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<meta name="description" content="SpeakUp is an English language school where you speak from day one. Small groups, real-world English and clear progress from A1 to C2. Find your level today.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="SpeakUp">
+<meta name="theme-color" content="#EEF1F5">
+<link rel="canonical" href="https://www.example.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpeakUp">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="SpeakUp — Learn English, Live Bigger.">
+<meta property="og:description" content="More than a language — it’s a passport to new opportunities. Small groups, real conversations and teachers who listen.">
+<meta property="og:url" content="https://www.example.com/">
+<meta property="og:image" content="https://www.example.com/asset/header.webp">
+<meta property="og:image:alt" content="Smiling young woman with headphones in front of a blue shape and Big Ben">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SpeakUp — Learn English, Live Bigger.">
+<meta name="twitter:description" content="More than a language — it’s a passport to new opportunities. Small groups, real conversations and teachers who listen.">
+<meta name="twitter:image" content="https://www.example.com/asset/header.webp">
+<meta name="twitter:image:alt" content="Smiling young woman with headphones in front of a blue shape and Big Ben">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "SpeakUp",
+  "description": "English language school focused on speaking from day one, with small groups and real-world English.",
+  "url": "https://www.example.com/",
+  "logo": "https://www.example.com/asset/header.webp",
+  "image": "https://www.example.com/asset/header.webp",
+  "telephone": "021-1234-5678",
+  "founder": { "@type": "Person", "name": "Reza Mohammadi" },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "08:00",
+    "closes": "21:00"
+  },
+  "sameAs": ["https://www.instagram.com/SpeakUp.school"]
+}
+</script>
+
 <script type="importmap">{"imports":{"three":"./asset/three.module.js"}}</script>
-<link rel="modulepreload" href="asset/three.module.js" fetchpriority="high">
-<link rel="preload" as="image" href="asset/Whole_world.jpg" crossorigin="anonymous" fetchpriority="high">
-<link rel="preload" as="image" href="asset/earth_normal_2048.jpg" crossorigin="anonymous" fetchpriority="high">
-<link rel="preload" as="image" href="asset/earth_specular_2048.jpg" crossorigin="anonymous" fetchpriority="high">
-<link rel="preload" as="image" href="asset/earth_clouds_1024.webp" crossorigin="anonymous" fetchpriority="high">
 <title>SpeakUp — Learn English, Live Bigger.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--cream:#EEF1F5;--beige:#E8ECF1;--alt:#F6F8FB;--ink:#0F0F0F;--mute:#555A62;--blue:#304FB4;--line:#d3d9e1;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,13 +62,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .btn:hover{transform:translateY(-1px);background:var(--blue)}
 .link{font-size:12px;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:2px;transition:gap .25s}.link:hover{gap:14px}
 .serif{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:.95}
-/* header */
 header{position:fixed;left:0;right:0;top:0;z-index:50;background:var(--cream)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:46px}
 .logo{font-weight:700;font-size:20px;letter-spacing:-.01em}
 nav{display:flex;gap:clamp(18px,2.4vw,32px);font-size:11px;color:var(--mute)}
 nav a:hover{color:var(--ink)}
-/* hero */
 .hero{position:relative;background:var(--cream)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60%);align-items:end;min-height:100vh;min-height:100svh;padding-top:46px}
 .hero-l{align-self:center;padding:30px 0 60px}
@@ -43,20 +78,17 @@ nav a:hover{color:var(--ink)}
 .story:hover span{transform:scale(1.08)}
 .hero-r{justify-self:end;align-self:end;width:calc(100% + clamp(20px,4.2vw,56px));margin-right:calc(-1*clamp(20px,4.2vw,56px));mix-blend-mode:multiply}
 .hero-r img{width:100%;max-height:calc(100svh - 52px);object-fit:contain;object-position:right bottom;display:block}
-/* countries */
 .countries{background:var(--alt);padding:clamp(20px,3vw,34px) 0 clamp(22px,3vw,34px)}
 .countries .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
 .cty{text-align:center;font-size:13px;font-weight:500;padding:0 8px;border-left:1px solid #d6dce4}.cty:first-child{border:0}
 .cty div{height:clamp(70px,11vw,110px);display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;isolation:isolate}
 .cty div:before{content:"";position:absolute;left:50%;top:50%;z-index:0;width:clamp(45px,6.2vw,78px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r,0deg));background:var(--blue);opacity:.13;border-radius:var(--b)}.cty:nth-child(1){--b:58% 42% 61% 39%/46% 55% 45% 54%;--r:-8deg}.cty:nth-child(2){--b:41% 59% 36% 64%/57% 40% 60% 43%;--r:12deg}.cty:nth-child(3){--b:63% 37% 54% 46%/41% 62% 38% 59%;--r:4deg}.cty:nth-child(4){--b:46% 54% 38% 62%/60% 38% 62% 40%;--r:-14deg}.cty:nth-child(5){--b:55% 45% 63% 37%/43% 57% 43% 57%;--r:20deg}.cty:nth-child(6){--b:38% 62% 47% 53%/52% 44% 56% 48%;--r:-4deg}.cty img{position:relative;z-index:1;max-height:100%;width:auto;max-width:90%;object-fit:contain}
-/* founder */
 .founder{padding:clamp(30px,4vw,56px) 0}
 .founder .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,5vw,80px)}
 .founder img{width:100%;max-width:520px;mix-blend-mode:multiply;margin-left:auto}
 .founder h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.9vw,50px);letter-spacing:-.01em;margin:16px 0 clamp(22px,3vw,42px)}
 .quote{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.2vw,42px);line-height:1.05;letter-spacing:-.015em}
 .sig{font-family:'Caveat',cursive;font-size:30px;margin-top:22px;color:#222;transform:rotate(-3deg);display:inline-block}
-/* explore: pinned globe */
 .explore{position:relative;height:500vh;background:var(--alt)}
 .stage{position:sticky;top:46px;height:calc(100vh - 46px);display:flex;align-items:center;overflow:hidden}
 .explore .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,3vw,44px)}
@@ -81,7 +113,6 @@ nav a:hover{color:var(--ink)}
 .explore .rail button:not(.on):not(.done):before{background:var(--alt)}
 .globe{position:relative;aspect-ratio:1;width:min(calc((100% + 56px)*.81),calc((100vh - 46px - 70px)*.81));margin-right:-88px;justify-self:end}.globe:before{content:"";position:absolute;inset:10%;border-radius:50%;background:rgb(28 38 70 / 80%);filter:blur(26px);transform:translate(4%,6%)}.gfb{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fa6e6,#2a54a8 55%,#0f2a63)}.globe canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
 .gslot{display:contents}
-/* school */
 .school{position:relative;height:100vh;min-height:600px;padding-top:46px;display:flex;align-items:center;background:var(--beige);overflow:hidden}
 .school .wrap{width:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5vw,80px)}
 .school h2{font-size:clamp(48px,6vw,92px);line-height:.9;margin:16px 0 clamp(20px,2.6vw,34px)}
@@ -108,7 +139,6 @@ nav a:hover{color:var(--ink)}
 .school.in .copy>*{opacity:1;transform:none}
 .copy>:nth-child(1){--d:.05s}.copy>:nth-child(2){--d:.15s}.copy>:nth-child(3){--d:.28s}
 @media(prefers-reduced-motion:reduce){.trk{animation:none!important}.school .cl,.school .hand,.school .copy>*{transition-duration:.01s!important;transition-delay:0s!important}}
-/* level */
 .level{position:relative;height:400vh;background:var(--cream)}
 .level .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,96px)}
 .level h2{font-size:clamp(54px,6.4vw,96px);margin-bottom:clamp(16px,2vw,26px);color:var(--blue)}
@@ -126,7 +156,6 @@ nav a:hover{color:var(--ink)}
 .level .btn .s2,.level .btn.play .s1{display:none}.level .btn.play .s2{display:block}
 .level .btn:disabled{opacity:.4;cursor:not-allowed}
 
-/* why */
 .why{padding:clamp(42px,5.6vw,72px) 0;background:var(--cream)}
 .why .wrap{display:grid;grid-template-columns:1fr 1.45fr;align-items:center;gap:30px}
 .why h2{font-size:clamp(32px,4.2vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:12px 0 20px}
@@ -136,7 +165,6 @@ nav a:hover{color:var(--ink)}
 .feat div:first-child{border:0}
 .feat em{display:grid;place-items:center;margin:0 auto 14px;font-size:30px;color:var(--ink);font-style:normal}
 .feat strong{display:block;color:var(--ink);font-size:12px;font-weight:600;margin-bottom:6px}
-/* reviews */
 .reviews{padding:clamp(42px,5.6vw,72px) 0;background:var(--alt)}
 .reviews .wrap{display:grid;grid-template-columns:.8fr 2.2fr;gap:clamp(20px,3vw,40px);align-items:center}
 .reviews h2{font-size:clamp(34px,4.3vw,54px);margin:14px 0 20px;line-height:.98}
@@ -158,7 +186,6 @@ nav a:hover{color:var(--ink)}
 .who img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
 .nm{display:grid;gap:2px;min-width:0}.nm b{font-size:12.5px;font-weight:600}.nm span{font-size:10.5px;color:var(--mute)}
 .lv{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:600;color:var(--blue);background:rgba(48,79,180,.1);padding:4px 10px;border-radius:99px;white-space:nowrap}
-/* location */
 .loc{padding:clamp(30px,4vw,50px) 0 clamp(50px,6vw,80px);background:var(--cream)}
 .loc .wrap{display:grid;grid-template-columns:.8fr 1.9fr;gap:clamp(20px,3vw,40px);align-items:center}
 .loc h2{font-size:clamp(34px,4.4vw,54px);font-weight:700;letter-spacing:-.03em;margin:12px 0 14px}
@@ -167,7 +194,6 @@ nav a:hover{color:var(--ink)}
 .loc li{display:flex;gap:8px;align-items:center}
 .map{position:relative;overflow:hidden;border-radius:14px;width:80%;margin-left:auto;aspect-ratio:1.92/1;background:#dce1e8}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}@media(max-width:900px){.map{aspect-ratio:4/3}}
 .note{font-size:9px;color:var(--mute);margin-top:8px;opacity:.8}
-/* footer */
 footer{background:#0A0A0A;color:#fff;padding:clamp(26px,3vw,38px) 0}
 footer .wrap{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;align-items:center;gap:20px}
 .fl{display:flex;align-items:center;gap:16px;font-size:12px}
@@ -177,18 +203,14 @@ footer .wrap{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;align-items:cent
 .soc{display:flex;gap:12px;justify-content:flex-end}
 .soc a{width:28px;height:28px;border:1px solid #888;border-radius:50%;display:grid;place-items:center;font-size:14px;transition:background .25s,color .25s}
 .soc a:hover{background:#fff;color:#000}
-/* reveal */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.set img,.info>div{transition-duration:.01s!important;transition-delay:0s!important}}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-/* tablet */
 @media(max-width:900px){
 .level .wrap{grid-template-columns:1fr}
 .why .wrap,.reviews .wrap,.loc .wrap{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero-r{width:100%;margin-right:0;max-width:680px}.hero-r img{max-height:none}
 .card{flex-basis:calc((100% - 16px)/2)}
 footer .wrap{grid-template-columns:1fr;justify-items:center}.soc{justify-content:center}}
-/* mobile */
 @media(max-width:640px){
-/* mobile header: logo + About / Location links (same look as desktop), no menu */
 #nav{gap:22px;font-size:13px}
 #nav a{padding:14px 2px}
 #nav a:not([href="#about"]):not([href="#location"]){display:none}
@@ -197,11 +219,9 @@ footer .wrap{grid-template-columns:1fr;justify-items:center}.soc{justify-content
 .founder .wrap{grid-template-columns:1fr}.founder img{margin:0 auto}
 .feat{grid-template-columns:1fr 1fr;row-gap:28px}.feat div:nth-child(3){border:0}
 .card{flex-basis:84%}.fn{flex-wrap:wrap;justify-content:center;gap:14px 20px}.fl{flex-direction:column;gap:10px}.fl .logo{border:0;padding:0}}
-/* ===== phone refinements: max-width 640px only, laptop untouched ===== */
 @media(max-width:640px){
 :root{--px:clamp(20px,4.2vw,56px)}
 html{-webkit-text-size-adjust:100%}
-/* hero */
 .hero .wrap{grid-template-rows:minmax(0,1fr) auto}
 .hero-l{align-self:center;padding:26px 0 6px}
 .pill{font-size:11px;margin-bottom:18px}
@@ -210,23 +230,19 @@ html{-webkit-text-size-adjust:100%}
 .story{font-size:13px}.story span{width:44px}
 .hero-r{width:calc(100% + 2*var(--px));margin:0 calc(-1*var(--px));max-width:none;justify-self:start}
 .hero-r img{max-height:none;width:100%;height:auto}
-/* countries */
 .countries{padding:24px 0}
 .cty{font-size:12.5px;padding:0 4px}
 .cty div{height:84px;margin-bottom:10px}
 .cty div:before{width:60px}
-/* founder */
 .founder{padding:34px 0 40px}
 .founder .wrap{gap:20px}
 .founder img{max-width:min(320px,86%)}
 .founder h2{font-size:32px;margin:12px 0 22px}
 .quote{font-size:28px;line-height:1.1;text-wrap:balance}
 .sig{font-size:28px;margin-top:16px}
-/* pinned sections use the small viewport height so nothing hides behind browser bars */
 .stage{height:calc(100vh - 46px);height:calc(100svh - 46px)}
 .explore{height:500vh;height:500svh}
 .level{height:400vh;height:400svh}
-/* explore: globe on top, then title + text, then a square photo mosaic, then the line rail */
 .explore .wrap{--R:calc(100svh - 246px);--G:clamp(121px,calc(var(--R)*.462),286px);--cw:min(calc(100vw - 2*var(--px) - 56px),max(150px,calc(var(--R) - var(--G) + 20px)));display:grid;grid-template-columns:minmax(0,1fr) var(--cw) minmax(0,1fr);justify-items:center;align-content:center;align-items:center;row-gap:14px;column-gap:0;height:100%;padding-top:14px;padding-bottom:14px}
 .explore .col{display:contents}
 .globe{grid-area:1/1/2/4;justify-self:center;align-self:center;width:var(--G);margin:0}
@@ -239,24 +255,17 @@ html{-webkit-text-size-adjust:100%}
 .c1{grid-area:1/1/3/3}.c2{grid-area:1/3/2/4}.c3{grid-area:2/3/4/4}.c4{grid-area:3/1/4/3}
 .globe:before{filter:blur(14px)}
 .rail button{font-size:13px}
-/* explore rail: vertical line to the right of the photos, dots only (no labels) */
 .explore .rail{grid-area:3/3;justify-self:start;align-self:stretch;width:0;height:auto;margin:6px 0 6px 14px}
 .explore .rail:before,.explore .rail i{left:0;right:auto;top:0;bottom:0;width:1px;height:auto}
 .explore .rail i{transform-origin:top;transform:scaleY(var(--f,0))!important}
 .explore .rail button{left:0;top:calc(var(--p)*100%);width:30px;height:30px;padding:0;font-size:0;line-height:0;color:transparent;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
 .explore .rail button:before{top:50%;left:50%;transform:translate(-50%,-50%)}
-/* explore globe (phone only): the globe takes ALL the free height left on the 100svh screen.
-   Row 1 becomes flexible (never smaller than before), text + photos keep their size, spacing is fixed:
-   20px under the header, 32px between globe and title, 24px under the photos.
-   The canvas has ~6.5% transparent margin around the sphere (sphere = 87% of the canvas), so the canvas is 1.15x the slot
-   and the visible sphere fills the slot exactly; then scaled by .85 (15% smaller), kept centered in the slot. Width limit: the sphere never gets wider than the page gutters. */
 @supports (width:1cqw){
 .explore .wrap{grid-template-rows:minmax(calc(var(--G)*.87),1fr) auto auto;padding-top:20px;padding-bottom:24px}
 .gslot{display:block;position:relative;grid-area:1/1/2/4;align-self:stretch;justify-self:stretch;container-type:size;min-width:0;min-height:0}
 .gslot .globe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);grid-area:auto;margin:0;width:calc(min(100cqw,100cqh)*1.15*.85)}
 .info{margin-top:18px}
 }
-/* school */
 .school{height:auto;min-height:100vh;min-height:100svh;padding:46px 0 0;align-items:stretch}
 .school .wrap{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:18px;min-height:calc(100vh - 46px);min-height:calc(100svh - 46px);padding-top:20px;padding-bottom:16px}
 .school h2{font-size:clamp(40px,12vw,58px);margin:12px 0 14px}
@@ -267,7 +276,6 @@ html{-webkit-text-size-adjust:100%}
 .mosaic:hover .trk{animation-play-state:running}
 .hand{left:8px;top:2px;font-size:24px;filter:drop-shadow(0 0 6px var(--beige))}
 .hand svg{width:44px;height:22px;margin:0 0 0 22px}
-/* level: heading, lead, reader card, rail stacked inside one screen */
 .level .wrap{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;height:100%;padding-top:14px;padding-bottom:14px}
 .level .col{display:contents}
 .level h2{order:1;font-size:clamp(40px,12vw,52px);margin:0 0 10px}
@@ -277,11 +285,9 @@ html{-webkit-text-size-adjust:100%}
 .rbar{padding-top:clamp(16px,2.4svh,22px)}
 .level .btn{padding:11px 18px;font-size:13px}
 .level .rail{order:4;flex:none;margin:0}
-/* why */
 .feat em{font-size:34px}
 .feat div{font-size:13px;padding:0 10px}
 .feat strong{font-size:14px}
-/* reviews: title left, arrows right on one row */
 .reviews .wrap>div:first-child{display:grid;grid-template-columns:1fr auto;align-items:end}
 .reviews .wrap>div:first-child>div:first-child{grid-column:1/-1}
 .reviews h2{margin:12px 0 0}
@@ -290,12 +296,10 @@ html{-webkit-text-size-adjust:100%}
 .track{margin-right:calc(-1*var(--px));padding-right:var(--px)}
 .card q{font-size:15.5px}
 .nm b{font-size:13.5px}.nm span{font-size:11.5px}
-/* location */
 .loc p,.loc ul{font-size:13.5px}
 .loc .btn{padding:12px 20px;font-size:13px}
 .map{width:100%;margin:0;aspect-ratio:4/3}
 .map iframe{pointer-events:none}
-/* footer */
 footer{padding:32px 0 36px}
 .fn{font-size:13px}
 .soc a{width:40px;height:40px}
@@ -311,8 +315,8 @@ footer{padding:32px 0 36px}
 html.stepping{touch-action:none}html.stepping .stage,html.stepping .stage *{pointer-events:none!important}
 </style>
 <script type="module">
-// 3D Earth (Three.js + real textures). Rotation is driven by window.EXP.g (set by the scroll script above).
-import*as T from 'three';
+const startGlobe=async()=>{
+const T=await import('three');
 const box=document.getElementById('globe');
 try{
 const B='asset/';
@@ -322,15 +326,12 @@ const sc=new T.Scene(),L=new T.TextureLoader(),ld=u=>new Promise((ok,no)=>L.load
 const W=r.capabilities.maxTextureSize>=4096?3840:1920,U='asset/',px=w=>U+'Whole_world.jpg';
 const [m,n,s,c]=await Promise.all([ld(px(W)).catch(()=>ld(px(1920))).catch(()=>ld(B+'earth_atmos_2048.jpg')),ld(B+'earth_normal_2048.jpg'),ld(B+'earth_specular_2048.jpg'),ld(B+'earth_clouds_1024.webp')]);
 const an=r.capabilities.getMaxAnisotropy();[m,n,s,c].forEach(x=>x.anisotropy=an);m.colorSpace=c.colorSpace=T.SRGBColorSpace;
-// roll (axis lean) > tilt (latitude) > earth (longitude)
 const roll=new T.Group(),tilt=new T.Group();roll.rotation.z=.26;roll.add(tilt);sc.add(roll);
 const earth=new T.Mesh(new T.SphereGeometry(1,128,128),new T.MeshPhongMaterial({map:m,normalMap:n,normalScale:new T.Vector2(.45,.45),specularMap:s,specular:new T.Color(0x445566),shininess:22}));
 const cl=new T.Mesh(new T.SphereGeometry(1.012,128,128),new T.MeshPhongMaterial({map:c,transparent:true,opacity:.8,depthWrite:false}));
 tilt.add(earth,cl);
 sc.add(new T.AmbientLight(0xffffff,.5));const d=new T.DirectionalLight(0xfff1dc,2.6);d.position.set(-3,2.2,3.5);sc.add(d);
-// USA, Germany, Iran, Japan (longitude, latitude in degrees)
 const S=[{lon:-96,lat:37},{lon:10,lat:50},{lon:53,lat:32.5},{lon:138,lat:36}],rad=Math.PI/180,mix=(a,b,t)=>a+(b-a)*t;
-// minimal location pins, stuck to the globe at each country (only the current one shows)
 const pinTex=(()=>{const c=document.createElement('canvas');c.width=128;c.height=160;const x=c.getContext('2d');
 x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=8;x.shadowOffsetY=2;
 x.beginPath();x.moveTo(64,148);x.bezierCurveTo(40,112,24,88,24,58);x.arc(64,58,40,Math.PI,2*Math.PI);x.bezierCurveTo(104,88,88,112,64,148);x.closePath();x.fillStyle='#fff';x.fill();
@@ -352,6 +353,11 @@ const loop=()=>{const g=(window.EXP&&window.EXP.g)||0;if(g!==last){last=g;pose(g
 loop();
 requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.querySelector('.gfb')?.remove(),1000)});
 }catch(e){console.warn('3D globe unavailable, showing fallback',e)}
+};
+(()=>{const sec=document.getElementById('explore')||document.getElementById('globe');let done=0;
+const go=()=>{if(done)return;done=1;startGlobe().catch(e=>console.warn('3D globe unavailable',e))};
+if(!('IntersectionObserver' in window)||!sec){go();return}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'600px 0px'});io.observe(sec)})();
 </script>
 </head>
 <body>
@@ -365,22 +371,21 @@ requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.query
 <div class="hero-l"><span class="pill">English Language School</span>
 <h1 class="serif">Learn English,<br>Live Bigger.</h1>
 <p>More than a language —<br>it’s a passport to new opportunities.</p>
-<!-- <button class="story" onclick="alert('Story video coming soon — placeholder.')"><span><svg class="i" data-i="play"></svg></span>Watch Our Story</button> -->
 </div>
-<div class="hero-r"><img src="asset/header.webp" alt="Smiling young woman with headphones in front of a blue shape and Big Ben"></div>
+<div class="hero-r"><img src="asset/header.webp" fetchpriority="high" decoding="async" alt="Smiling young woman with headphones in front of a blue shape and Big Ben"></div>
 </div></section>
 
 <section class="countries" id="courses"><div class="wrap">
-<div class="cty"><div><img src="asset/france.webp" alt="Eiffel Tower"></div>France</div>
-<div class="cty"><div><img src="asset/germany.webp" alt="Brandenburg Gate"></div>Germany</div>
-<div class="cty"><div><img src="asset/amerca.webp" alt="Statue of Liberty"></div>USA</div>
-<div class="cty"><div><img src="asset/english.webp" alt="Big Ben, London"></div>England</div>
-<div class="cty"><div><img src="asset/arab.webp" alt="Arab landmark"></div>Arab</div>
-<div class="cty"><div><img src="asset/iran.webp" alt="Milad Tower"></div>Iran</div>
+<div class="cty"><div><img src="asset/france.webp" loading="lazy" decoding="async" alt="Eiffel Tower"></div>France</div>
+<div class="cty"><div><img src="asset/germany.webp" loading="lazy" decoding="async" alt="Brandenburg Gate"></div>Germany</div>
+<div class="cty"><div><img src="asset/amerca.webp" loading="lazy" decoding="async" alt="Statue of Liberty"></div>USA</div>
+<div class="cty"><div><img src="asset/english.webp" loading="lazy" decoding="async" alt="Big Ben, London"></div>England</div>
+<div class="cty"><div><img src="asset/arab.webp" loading="lazy" decoding="async" alt="Arab landmark"></div>Arab</div>
+<div class="cty"><div><img src="asset/iran.webp" loading="lazy" decoding="async" alt="Milad Tower"></div>Iran</div>
 </div></section>
 
 <section class="founder" id="about"><div class="wrap">
-<img  src="asset/man.webp" alt="Portrait of Mr. Reza Mohammadi, founder of SpeakUp">
+<img  src="asset/man.webp" loading="lazy" decoding="async" alt="Portrait of Mr. Reza Mohammadi, founder of SpeakUp">
 <div><div class="lbl">Our Founder</div>
 <h2>Mr. Reza Mohammadi</h2>
 <blockquote class="quote">“A new language<br>is a new way of seeing the world.”</blockquote>
@@ -396,10 +401,10 @@ requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.query
 <div><h2 class="serif">Japan</h2><p>Temples, torii gates and towers of light.</p></div>
 </div>
 <div class="collage">
-<div class="set on"><img class="c1" src="asset/us-1.jpg" alt="New York skyline with the Empire State Building" loading="lazy" referrerpolicy="no-referrer"><img class="c2" src="asset/us-2.jpg" alt="Brooklyn Bridge seen from Manhattan" loading="lazy" referrerpolicy="no-referrer"><img class="c3" src="asset/us-3.jpg" alt="Yellow New York taxi" loading="lazy" referrerpolicy="no-referrer"><img class="c4" src="asset/us-4.jpg" alt="Manhattan city buildings" loading="lazy" referrerpolicy="no-referrer"></div>
-<div class="set"><img class="c1" src="asset/de-1.jpg" alt="Neuschwanstein Castle in Bavaria" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="asset/de-2.jpg" alt="Cologne skyline seen from the Rodenkirchen Bridge" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="asset/de-3.jpg" alt="Brandenburg Gate in Berlin at night" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="asset/de-4.jpg" alt="West facade of Cologne Cathedral" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
-<div class="set"><img class="c1" src="asset/ir-1.jpg" alt="Naqsh-e Jahan Square in Isfahan" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="asset/ir-2.jpg" alt="Shah Mosque in Isfahan" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="asset/ir-3.jpg" alt="Inside the Nasir al-Mulk Mosque in Shiraz" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="asset/ir-4.jpg" alt="Jameh Mosque of Isfahan" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
-<div class="set"><img class="c1" src="asset/jp-1.jpg" alt="Torii gate path at Fushimi Inari Shrine, Kyoto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="asset/jp-2.jpg" alt="Shinjuku skyscrapers with Mount Fuji, Tokyo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="asset/jp-3.jpg" alt="Kiyomizu-dera temple in Kyoto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="asset/jp-4.jpg" alt="Kinkaku-ji, the Golden Pavilion, in Kyoto" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
+<div class="set on"><img class="c1" src="asset/us-1.jpg" alt="New York skyline with the Empire State Building" loading="lazy" decoding="async" referrerpolicy="no-referrer"><img class="c2" src="asset/us-2.jpg" alt="Brooklyn Bridge seen from Manhattan" loading="lazy" decoding="async" referrerpolicy="no-referrer"><img class="c3" src="asset/us-3.jpg" alt="Yellow New York taxi" loading="lazy" decoding="async" referrerpolicy="no-referrer"><img class="c4" src="asset/us-4.jpg" alt="Manhattan city buildings" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+<div class="set"><img class="c1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/de-1.jpg" alt="Neuschwanstein Castle in Bavaria" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/de-2.jpg" alt="Cologne skyline seen from the Rodenkirchen Bridge" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/de-3.jpg" alt="Brandenburg Gate in Berlin at night" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/de-4.jpg" alt="West facade of Cologne Cathedral" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
+<div class="set"><img class="c1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/ir-1.jpg" alt="Naqsh-e Jahan Square in Isfahan" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/ir-2.jpg" alt="Shah Mosque in Isfahan" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/ir-3.jpg" alt="Inside the Nasir al-Mulk Mosque in Shiraz" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/ir-4.jpg" alt="Jameh Mosque of Isfahan" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
+<div class="set"><img class="c1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/jp-1.jpg" alt="Torii gate path at Fushimi Inari Shrine, Kyoto" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/jp-2.jpg" alt="Shinjuku skyscrapers with Mount Fuji, Tokyo" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c3" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/jp-3.jpg" alt="Kiyomizu-dera temple in Kyoto" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><img class="c4" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="asset/jp-4.jpg" alt="Kinkaku-ji, the Golden Pavilion, in Kyoto" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></div>
 </div>
 <div class="rail" aria-label="Destinations"><i></i>
 <button style="--p:0" aria-label="United States">United States</button>
@@ -429,28 +434,28 @@ requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.query
 <div class="gallery">
 <div class="mosaic">
 <div class="cl" style="--t:44s;--d:.1s"><div class="trk">
-<figure class="pic" style="--a:3/4"><img src="asset/school-1.jpg" alt="Teacher at the whiteboard with a group of students" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
-<figure class="pic" style="--a:1/1"><img src="asset/school-2.jpg" alt="Two women studying together at a table" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
-<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-2.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4"><img src="asset/school-1.jpg" alt="Teacher at the whiteboard with a group of students" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:1/1"><img src="asset/school-2.jpg" alt="Two women studying together at a table" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-2.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-1.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-2.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
 </div></div>
 <div class="cl dn" style="--t:52s;--d:.22s"><div class="trk">
-<figure class="pic" style="--a:4/5"><img src="asset/school-3.jpg" alt="Colourful speech bubbles on a wall" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
-<figure class="pic" style="--a:3/4"><img src="asset/school-4.jpg" alt="Students studying together at a long table" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
-<figure class="pic" style="--a:4/5" aria-hidden="true"><img src="asset/school-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:4/5" aria-hidden="true"><img src="asset/school-3.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-4.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:4/5"><img src="asset/school-3.jpg" alt="Colourful speech bubbles on a wall" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:3/4"><img src="asset/school-4.jpg" alt="Students studying together at a long table" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:4/5" aria-hidden="true"><img src="asset/school-3.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-4.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:4/5" aria-hidden="true"><img src="asset/school-3.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-4.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
 </div></div>
 <div class="cl" style="--t:38s;--d:.34s"><div class="trk">
-<figure class="pic" style="--a:1/1"><img src="asset/school-5.jpg" alt="Diverse group of students gathered around a laptop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
-<figure class="pic" style="--a:3/4"><img src="asset/school-6.jpg" alt="Teacher speaking to students in a classroom" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
-<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-5.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-6.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-5.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
-<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-6.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:1/1"><img src="asset/school-5.jpg" alt="Diverse group of students gathered around a laptop" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:3/4"><img src="asset/school-6.jpg" alt="Teacher speaking to students in a classroom" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-6.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:1/1" aria-hidden="true"><img src="asset/school-5.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
+<figure class="pic" style="--a:3/4" aria-hidden="true"><img src="asset/school-6.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></figure>
 </div></div>
 </div>
 <div class="hand" style="--d:.7s">say hello!<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 24C16 4 38 3 56 14M56 14l-10-1M56 14l-5 9"/></svg></div>
@@ -482,13 +487,13 @@ requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.query
 <h2 class="serif">What Our Students Say</h2>
 <div class="arr"><button id="prev" aria-label="Previous"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button id="next" aria-label="Next"><svg class="i" data-i="arrow"></svg></button></div></div>
 <div class="track" id="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Student reviews">
-<article class="card"><q>SpeakUp changed the way I see English. Now I can speak with confidence!</q><div class="who"><img src="asset/user-1.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Sara Ahmadi</b><span>Student</span></div><em class="lv">A2</em></div></article>
-<article class="card"><q>The teachers are amazing and the classes are really interactive.</q><div class="who"><img src="asset/user-2.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Amir Rahimi</b><span>Student</span></div><em class="lv">B1</em></div></article>
-<article class="card"><q>Finally, an English school that truly cares!</q><div class="who"><img src="asset/user-3.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Neda Karimi</b><span>Student</span></div><em class="lv">B2</em></div></article>
-<article class="card"><q>I started from zero and now I can hold a real conversation.</q><div class="who"><img src="asset/user-4.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Mina Hosseini</b><span>Student</span></div><em class="lv">A1</em></div></article>
-<article class="card"><q>Small groups mean I actually get to speak in every class.</q><div class="who"><img src="asset/user-5.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Hamid Sadeghi</b><span>Student</span></div><em class="lv">B1</em></div></article>
-<article class="card"><q>The level check showed me exactly what to work on next.</q><div class="who"><img src="asset/user-6.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Leila Mirzaei</b><span>Student</span></div><em class="lv">B2</em></div></article>
-<article class="card"><q>Real-life topics make English feel useful from the first week.</q><div class="who"><img src="asset/user-7.jpg" alt="Student portrait" loading="lazy" referrerpolicy="no-referrer"><div class="nm"><b>Pouya Karimi</b><span>Student</span></div><em class="lv">IELTS</em></div></article>
+<article class="card"><q>SpeakUp changed the way I see English. Now I can speak with confidence!</q><div class="who"><img src="asset/user-1.jpg" alt="Student portrait" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="nm"><b>Sara Ahmadi</b><span>Student</span></div><em class="lv">A2</em></div></article>
+<article class="card"><q>The teachers are amazing and the classes are really interactive.</q><div class="who"><img src="asset/user-2.jpg" alt="Student portrait" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="nm"><b>Amir Rahimi</b><span>Student</span></div><em class="lv">B1</em></div></article>
+<article class="card"><q>Finally, an English school that truly cares!</q><div class="who"><img src="asset/user-3.jpg" alt="Student portrait" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="nm"><b>Neda Karimi</b><span>Student</span></div><em class="lv">B2</em></div></article>
+<article class="card"><q>I started from zero and now I can hold a real conversation.</q><div class="who"><img src="asset/user-4.jpg" alt="Student portrait" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="nm"><b>Mina Hosseini</b><span>Student</span></div><em class="lv">A1</em></div></article>
+<article class="card"><q>Small groups mean I actually get to speak in every class.</q><div class="who"><img src="asset/user-5.jpg" alt="Student portrait" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="nm"><b>Hamid Sadeghi</b><span>Student</span></div><em class="lv">B1</em></div></article>
+<article class="card"><q>The level check showed me exactly what to work on next.</q><div class="who"><img src="asset/user-6.jpg" alt="Student portrait" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="nm"><b>Leila Mirzaei</b><span>Student</span></div><em class="lv">B2</em></div></article>
+<article class="card"><q>Real-life topics make English feel useful from the first week.</q><div class="who"><img src="asset/user-7.jpg" alt="Student portrait" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="nm"><b>Pouya Karimi</b><span>Student</span></div><em class="lv">IELTS</em></div></article>
 </div></div></section>
 
 <section class="loc" id="location"><div class="wrap">
@@ -497,7 +502,13 @@ requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.query
 <ul><li><svg class="i" data-i="clock"></svg>Mon – Sat: 8 AM – 9 PM</li><li><svg class="i" data-i="phone"></svg>021-1234-5678</li><li><svg class="i" data-i="ig"></svg>@SpeakUp.school</li></ul>
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Eiffel+Tower%2C+Paris" target="_blank" rel="noopener">View on Google Maps <svg class="i" data-i="arrow"></svg></a>
 </div>
-<div class="map"><iframe title="Google Maps — Eiffel Tower, Paris" src="https://maps.google.com/maps?q=Eiffel%20Tower%2C%20Paris&amp;z=15&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="map"><iframe title="Google Maps — Eiffel Tower, Paris" data-src="https://maps.google.com/maps?q=Eiffel%20Tower%2C%20Paris&amp;z=15&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<script>
+(()=>{const f=document.querySelector('.map iframe[data-src]');if(!f)return;
+const go=()=>{f.src=f.dataset.src;f.removeAttribute('data-src')};
+if(!('IntersectionObserver' in window)){go();return}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px 0px'});io.observe(f)})();
+</script>
 </div></section>
 </main>
 
@@ -510,13 +521,13 @@ requestAnimationFrame(()=>{r.domElement.style.opacity=1;setTimeout(()=>box.query
 <script>
 const P={arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',play:'<path d="M6 3l14 9-14 9z"/>',chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',users:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/>',chart:'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4zM17.5 6.5h.01"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',yt:'<path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 50 50 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 50 50 0 0 1-16.2 0A2 2 0 0 1 2.5 17zM10 15l5-3-5-3z"/>',in:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 4a2 2 0 1 0 0 .01z"/>',speaker:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>'};
 document.querySelectorAll('svg[data-i]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.innerHTML=P[s.dataset.i]});
-// Reviews carousel: endless loop (cloned cards at both ends, silent reposition when a clone is reached),
-// exactly one review per swipe / drag / trackpad gesture / arrow click.
 (()=>{
 const tr=document.getElementById('track'),orig=[...tr.querySelectorAll('.card')],N=orig.length;
 if(N<2)return;
 const C=4,DUR=480,tk=document.createElement('div');tk.className='tk';
-const prep=c=>{c.querySelectorAll('img').forEach(i=>{i.loading='eager';i.draggable=false});return c};
+const prep=c=>{c.querySelectorAll('img').forEach(i=>{i.loading='lazy';i.draggable=false});return c};
+{const rv=document.getElementById('reviews'),all=()=>rv.querySelectorAll('img').forEach(i=>{i.loading='eager'});
+if(!('IntersectionObserver' in window))all();else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();all()}},{rootMargin:'700px 0px'});io.observe(rv)}}
 const mk=c=>{const n=prep(c.cloneNode(true));n.setAttribute('aria-hidden','true');return n};
 for(let k=-C;k<0;k++)tk.appendChild(mk(orig[((k%N)+N)%N]));
 orig.forEach(c=>tk.appendChild(prep(c)));
@@ -524,12 +535,9 @@ for(let k=0;k<C;k++)tk.appendChild(mk(orig[k%N]));
 tr.appendChild(tk);tr.classList.add('tk-on');
 let pos=C,st=0,busy=false,pend=0,tm=0;
 const setX=(x,anim)=>{tk.classList.toggle('anim',!!anim);tk.style.transform='translate3d('+x+'px,0,0)';
-// silent jumps must be committed to the screen NOW: otherwise a move queued in the same task starts its
-// transition from the old (clone) position and visibly sweeps back through the whole list
 if(!anim)void tk.offsetWidth};
 const base=()=>-pos*st;
 const measure=()=>{const g=parseFloat(getComputedStyle(tk).columnGap)||16;st=orig[0].getBoundingClientRect().width+g};
-// when a clone is on screen, jump (invisibly) to the identical real card
 const done=()=>{if(!busy)return;clearTimeout(tm);
 if(pos>=C+N)pos-=N;else if(pos<C)pos+=N;
 setX(base(),false);busy=false;
@@ -540,11 +548,9 @@ busy=true;void tk.offsetWidth;pos+=d;setX(base(),true);
 clearTimeout(tm);tm=setTimeout(done,DUR+120)};
 tk.addEventListener('transitionend',e=>{if(e.target===tk&&e.propertyName==='transform')done()});
 const snapBack=()=>{busy=true;setX(base(),true);clearTimeout(tm);tm=setTimeout(done,DUR+120)};
-// arrows + keyboard
 document.getElementById('next').onclick=()=>go(1,true);
 document.getElementById('prev').onclick=()=>go(-1,true);
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1,true)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1,true)}});
-// finger / mouse drag: follows the pointer, but never moves more than one card
 let down=false,moved=false,pid=null,sx=0,sy=0,dx=0,lx=0,lt=0,vx=0;
 tr.addEventListener('pointerdown',e=>{
 if(busy||(e.pointerType==='mouse'&&e.button!==0))return;
@@ -563,7 +569,6 @@ const th=Math.min(60,st*.18);
 let d=0;if(!cancel){if(Math.abs(dx)>th)d=dx<0?1:-1;else if(Math.abs(vx)>.35)d=vx<0?1:-1}
 if(d)go(d);else snapBack()};
 tr.addEventListener('pointerup',end(false));tr.addEventListener('pointercancel',end(true));
-// horizontal trackpad / shift+wheel: one card per gesture (inertia tail is ignored until the wheel goes quiet)
 let acc=0,lock=false,wt=0;
 tr.addEventListener('wheel',e=>{
 if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return; // vertical scroll goes to the page
@@ -572,21 +577,21 @@ clearTimeout(wt);wt=setTimeout(()=>{lock=false;acc=0},140);
 if(lock)return;
 acc+=e.deltaX;
 if(Math.abs(acc)>=24){lock=true;go(acc>0?1:-1);acc=0}},{passive:false});
-// layout changes (window resize, 3 → 2 → 1 cards per view)
 const relayout=()=>{clearTimeout(tm);busy=false;pend=0;if(pos>=C+N)pos-=N;else if(pos<C)pos+=N;measure();setX(base(),false)};
 if('ResizeObserver' in window)new ResizeObserver(relayout).observe(tr);else addEventListener('resize',relayout);
 measure();setX(base(),false);
 })();
 </script>
 <script>
-// Pinned explore section: scroll drives the globe and the photo sets.
 (()=>{
 const sec=document.getElementById('explore'),stage=sec.querySelector('.stage'),
 sets=[...sec.querySelectorAll('.set')],txt=[...sec.querySelectorAll('.info>div')],
 tabs=[...sec.querySelectorAll('.rail button')],fill=sec.querySelector('.rail i'),
 N=sets.length,W=.22,E=window.EXP={g:0},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
-// g runs 0..N-1: holds on each country, eased turns in between
+let near=!('IntersectionObserver' in window);const ldd=[];
+if(!near)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){near=true;o.disconnect()}},{rootMargin:'800px 0px'}).observe(sec);
+const lz=i=>{if(!near||ldd[i]||!sets[i])return;ldd[i]=1;sets[i].querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')})};
 const gOf=T=>{let g=0;for(let k=1;k<N;k++)g+=ss((T-(k-W))/(2*W));return g};
 const pinTop=()=>parseFloat(getComputedStyle(stage).top)||0;
 const prog=()=>{const r=sec.getBoundingClientRect(),range=sec.offsetHeight-stage.offsetHeight;return Math.min(1,Math.max(0,(pinTop()-r.top)/range))};
@@ -597,29 +602,24 @@ const tgt=gOf(prog()*N);
 cur=calm?tgt:cur+(tgt-cur)*.09;if(Math.abs(tgt-cur)<.0004)cur=tgt;
 E.g=cur;
 const n=Math.round(cur);
+lz(n);lz(n+1);lz(n-1);
 if(act>=0&&Math.abs(cur-act)<.36){}else if(Math.abs(cur-n)<.26)show(n);else show(-1);
 fill.style.transform='scaleX('+cur/(N-1)+')';fill.style.setProperty('--f',cur/(N-1));
 tabs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('done',i<=cur+.01);i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
 requestAnimationFrame(frame)};
 show(Math.round(cur));frame();
-// ---- Step-by-step control: one gesture = exactly one country, never rests between two ----
 const docEl=document.documentElement;
 let busy=false,lockT=0,unlockAt=0,rest=0,raf=0,lastW=0,lastDir=0,swallow=false,outside=false,touching=false,sdir=1,lastY=scrollY,idle=0;
 const clampI=v=>Math.min(N-1,Math.max(0,v));
 rest=clampI(Math.floor(prog()*N)); // the step the page is resting on
-// where the scroll position sits in the middle of country i's hold
 const centerY=i=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+((i+.5)/N)*range)};
-// true while the stage is stuck to the screen
 const pinned=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top<=t+2&&r.bottom>=t+stage.offsetHeight-2};
-// is T resting on a country (hold) and not in the turn between two countries?
 const inHold=T=>{const c=clampI(Math.floor(T));return(c===0||T-c>=W)&&(c===N-1||c+1-T>=W)};
-// target country for a move in direction d (+1 next, -1 previous); -1 = no target (first/last step: let the page scroll normally)
 const stepFor=(T,d)=>{
 const c=clampI(Math.floor(T));let t;
 if(inHold(T))t=c+d;else t=d>0?Math.floor(T+.5):Math.ceil(T-.5)-1;
 return t>=0&&t<=N-1?t:-1};
 const ease=k=>.5*k+.5*(1-Math.cos(Math.PI*k))/2;
-// while the page moves from one step to the next, scrolling and touch are locked (wheel, touch, keys, taps)
 const lock=on=>{if(!on&&busy)unlockAt=performance.now();busy=on;docEl.classList.toggle('stepping',on)};
 const settle=()=>{rest=clampI(Math.floor(prog()*N))};
 const animateTo=(y,dur)=>{
@@ -635,14 +635,11 @@ raf=requestAnimationFrame(f)};
 const goTo=(i,dur)=>animateTo(centerY(i),dur||1300);
 const cStep=()=>clampI(Math.floor(prog()*N));
 
-// ---- Entry gate: a fast fling must never carry the page through several countries ----
-// zone: -1 = the section is still ahead (we are above it), 0 = pinned, 1 = we are already past it
 const zone=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top>t+2?-1:(r.bottom<t+stage.offsetHeight-2?1:0)};
 const yOfT=T=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+(T/N)*range)};
 const limA=1-W-.03,limB=N-1+W+.03; // inside the hold of the first country / of the last country
 let zPrev=zone(),gate=0,bypass=false,sbDrag=false;
 const jumpTo=y=>{docEl.style.scrollBehavior='auto';scrollTo(0,y);docEl.style.scrollBehavior='';lastY=scrollY;zPrev=zone()};
-// deliberate long jumps (menu links, Home/End, dragging the scrollbar) are allowed to pass through
 const allow=()=>{bypass=true;gate=0};
 const guard=()=>{
 const z=zone();
@@ -655,7 +652,6 @@ if(gate===-1){if(z===1||T>limA)jumpTo(yOfT(limA))}
 else{if(z===-1||T<limB)jumpTo(yOfT(limB))}
 return}
 if(gate===z)gate=0;
-// inertia / drag that is not a step: never travel more than one step away from where the page was resting
 if(z===0){const T=prog()*N;
 if(rest>0&&T<rest-.5)jumpTo(yOfT(rest-.5));
 else if(rest<N-1&&T>rest+1.5)jumpTo(yOfT(rest+1.5))}};
@@ -664,15 +660,12 @@ addEventListener('keydown',e=>{if(!busy&&(e.key==='Home'||e.key==='End'))allow()
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(e.clientX>=docEl.clientWidth||e.clientY>=docEl.clientHeight)){sbDrag=true;allow()}},true);
 ['pointerup','pointercancel','mouseup','blur'].forEach(n=>addEventListener(n,()=>{sbDrag=false}));
 
-// mouse wheel / trackpad
 addEventListener('wheel',e=>{
 if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
 const dy=e.deltaY;if(Math.abs(dy)<1)return;
 const d=dy>0?1:-1,now=performance.now(),gap=now-lastW;
-// a new gesture = a pause in the wheel events, or a clear change of direction
 const fresh=gap>140||(d!==lastDir&&Math.abs(dy)>=10);
 lastW=now;lastDir=d;
-// locked while moving: the whole gesture is eaten, also what is left of it after the move has ended
 if(busy||now-unlockAt<250){e.preventDefault();swallow=true;return}
 const p=pinned();
 if(fresh){swallow=false;outside=!p}
@@ -683,22 +676,18 @@ if(tg<0)return;
 e.preventDefault();swallow=true;goTo(tg)
 },{passive:false});
 
-// touch: one swipe = one step
 let ty=0,tmode=0,tfired=false,tOut=false;
 addEventListener('touchstart',e=>{touching=true;sbDrag=false;ty=e.touches[0].clientY;tmode=0;tfired=false;tOut=!pinned();
-// a touch that starts while the page is moving does nothing at all (no scroll, no tap, no step afterwards)
 if(busy){tmode=1;tfired=true;if(e.cancelable)e.preventDefault()}},{passive:false});
 addEventListener('touchmove',e=>{
 if(busy){if(e.cancelable)e.preventDefault();return}
 if(!pinned())return;
-// the swipe started outside the section: it only brings us in, the next swipe makes the first step
 if(tOut){if(e.cancelable)e.preventDefault();return}
 const dy=ty-e.touches[0].clientY;
 if(tmode===0){
 if(Math.abs(dy)<1)return;
 tmode=(busy||stepFor(prog()*N,dy>0?1:-1)>=0)?1:2}
 if(tmode===2){
-// the swipe first pointed to "leave the section" but then turned towards a step: take it over
 if(!tfired&&Math.abs(dy)>=28){const tg=stepFor(prog()*N,dy>0?1:-1);if(tg>=0){tmode=1;tfired=true;if(e.cancelable)e.preventDefault();goTo(tg)}}
 return}
 if(e.cancelable)e.preventDefault();
@@ -708,7 +697,6 @@ const tg=stepFor(prog()*N,dy>0?1:-1);tfired=true;if(tg>=0)goTo(tg)}
 const tEnd=()=>{touching=false};
 addEventListener('touchend',tEnd,{passive:true});addEventListener('touchcancel',tEnd,{passive:true});
 
-// keyboard
 addEventListener('keydown',e=>{
 if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
 const tg0=e.target&&e.target.tagName;
@@ -723,7 +711,6 @@ const tg=stepFor(prog()*N,d);
 if(tg<0)return;
 e.preventDefault();goTo(tg)});
 
-// safety net (scrollbar drag, inertia, anything else): if scrolling stops between two countries, finish the move in the direction the user was going
 addEventListener('scroll',()=>{
 guard();
 const y=scrollY;if(y!==lastY){sdir=y>lastY?1:-1;lastY=y}
@@ -733,18 +720,15 @@ if(busy||touching||performance.now()-lastW<160||!pinned())return;
 const T=prog()*N;if(inHold(T)){settle();return}
 const tg=stepFor(T,sdir);if(tg>=0)goTo(tg,800)},170)},{passive:true});
 
-// clicking a destination: glide to the middle of its hold
 tabs.forEach((b,i)=>b.onclick=()=>{
 const from=cStep();goTo(i,1300+250*Math.max(0,Math.abs(i-from)-1))});
 })();
 </script>
 <script>
-// School section: photos and copy rise in when the section comes into view.
 (()=>{const sec=document.getElementById('school');if(!('IntersectionObserver' in window))return;sec.classList.add('rev');
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){sec.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(sec)})();
 </script>
 <script>
-// Pinned level section: scroll moves through A1–A2, B1–B2, C1–C2, the page stays put and the text changes.
 (()=>{
 const sec=document.getElementById('level'),stage=sec.querySelector('.stage'),
 txt=[...sec.querySelectorAll('.lvtxt p')],tabs=[...sec.querySelectorAll('.rail button')],fill=sec.querySelector('.rail i'),
@@ -756,13 +740,11 @@ const gOf=T=>{let g=0;for(let k=1;k<N;k++)g+=ss((T-(k-W))/(2*W));return g};
 const pinTop=()=>parseFloat(getComputedStyle(stage).top)||0;
 const prog=()=>{const r=sec.getBoundingClientRect(),range=sec.offsetHeight-stage.offsetHeight;return Math.min(1,Math.max(0,(pinTop()-r.top)/range))};
 let cur=gOf(prog()*N),act=-2,cu=null;
-// wrap every word so it can be coloured while it is read
 const WD=txt.map(p=>{const t=p.textContent;let h='',last=0;const st=[];t.replace(/\S+/g,(w,i)=>{h+=t.slice(last,i)+'<span class="w">'+w+'</span>';st.push(i);last=i+w.length;return w});h+=t.slice(last);p.innerHTML=h;return{st,el:[...p.querySelectorAll('.w')]}});
 let hl=-1,timer=0;
 const clearHl=()=>{clearTimeout(timer);hl=-1;WD.forEach(o=>o.el.forEach(e=>e.classList.remove('say')))};
 const markTo=(k,i)=>{const e=WD[i].el;k=Math.min(k,e.length-1);if(k<=hl)return;if(hl>=0)e[hl].classList.remove('say');e[k].classList.add('say');hl=k};
 const wordAt=(i,ci)=>{const st=WD[i].st;let k=0;while(k+1<st.length&&st[k+1]<=ci)k++;return k};
-// text to speech: reads the passage that is on screen
 const stopSpeech=()=>{cu=null;clearHl();if(synth)synth.cancel();btn.classList.remove('play');lab.textContent='Listen'};
 btn.onclick=()=>{
 if(!synth)return;
@@ -776,7 +758,6 @@ const end=()=>{if(cu===u){cu=null;clearHl();btn.classList.remove('play');lab.tex
 u.onend=end;u.onerror=end;cu=u;
 let got=false,k=0;const st=WD[i].st;
 u.onboundary=e=>{if(cu!==u||(e.name&&e.name!=='word'))return;got=true;markTo(wordAt(i,e.charIndex),i)};
-// some voices send no word events: then estimate the timing instead
 const tick=()=>{if(cu!==u||got)return;markTo(k,i);k++;if(k<st.length)timer=setTimeout(tick,(st[k]-st[k-1])*72/u.rate)};
 u.onstart=()=>{if(cu!==u)return;clearTimeout(timer);timer=setTimeout(()=>{if(!got)tick()},500)};
 clearHl();btn.classList.add('play');lab.textContent='Stop';synth.speak(u)};
@@ -791,24 +772,18 @@ fill.style.transform='scaleX('+cur/(N-1)+')';
 tabs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('done',i<=cur+.01);i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
 requestAnimationFrame(frame)};
 show(Math.round(cur));frame();
-// ---- Step-by-step control: one gesture = exactly one level, never rests between two ----
 const docEl=document.documentElement;
 let busy=false,lockT=0,unlockAt=0,rest=0,raf=0,lastW=0,lastDir=0,swallow=false,outside=false,touching=false,sdir=1,lastY=scrollY,idle=0;
 const clampI=v=>Math.min(N-1,Math.max(0,v));
 rest=clampI(Math.floor(prog()*N)); // the step the page is resting on
-// where the scroll position sits in the middle of country i's hold
 const centerY=i=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+((i+.5)/N)*range)};
-// true while the stage is stuck to the screen
 const pinned=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top<=t+2&&r.bottom>=t+stage.offsetHeight-2};
-// is T resting on a country (hold) and not in the turn between two countries?
 const inHold=T=>{const c=clampI(Math.floor(T));return(c===0||T-c>=W)&&(c===N-1||c+1-T>=W)};
-// target country for a move in direction d (+1 next, -1 previous); -1 = no target (first/last step: let the page scroll normally)
 const stepFor=(T,d)=>{
 const c=clampI(Math.floor(T));let t;
 if(inHold(T))t=c+d;else t=d>0?Math.floor(T+.5):Math.ceil(T-.5)-1;
 return t>=0&&t<=N-1?t:-1};
 const ease=k=>.5*k+.5*(1-Math.cos(Math.PI*k))/2;
-// while the page moves from one step to the next, scrolling and touch are locked (wheel, touch, keys, taps)
 const lock=on=>{if(!on&&busy)unlockAt=performance.now();busy=on;docEl.classList.toggle('stepping',on)};
 const settle=()=>{rest=clampI(Math.floor(prog()*N))};
 const animateTo=(y,dur)=>{
@@ -824,14 +799,11 @@ raf=requestAnimationFrame(f)};
 const goTo=(i,dur)=>animateTo(centerY(i),dur||1300);
 const cStep=()=>clampI(Math.floor(prog()*N));
 
-// ---- Entry gate: a fast fling must never carry the page through several countries ----
-// zone: -1 = the section is still ahead (we are above it), 0 = pinned, 1 = we are already past it
 const zone=()=>{const r=sec.getBoundingClientRect(),t=pinTop();return r.top>t+2?-1:(r.bottom<t+stage.offsetHeight-2?1:0)};
 const yOfT=T=>{const range=sec.offsetHeight-stage.offsetHeight,start=sec.getBoundingClientRect().top+scrollY-pinTop();return Math.round(start+(T/N)*range)};
 const limA=1-W-.03,limB=N-1+W+.03; // inside the hold of the first country / of the last country
 let zPrev=zone(),gate=0,bypass=false,sbDrag=false;
 const jumpTo=y=>{docEl.style.scrollBehavior='auto';scrollTo(0,y);docEl.style.scrollBehavior='';lastY=scrollY;zPrev=zone()};
-// deliberate long jumps (menu links, Home/End, dragging the scrollbar) are allowed to pass through
 const allow=()=>{bypass=true;gate=0};
 const guard=()=>{
 const z=zone();
@@ -844,7 +816,6 @@ if(gate===-1){if(z===1||T>limA)jumpTo(yOfT(limA))}
 else{if(z===-1||T<limB)jumpTo(yOfT(limB))}
 return}
 if(gate===z)gate=0;
-// inertia / drag that is not a step: never travel more than one step away from where the page was resting
 if(z===0){const T=prog()*N;
 if(rest>0&&T<rest-.5)jumpTo(yOfT(rest-.5));
 else if(rest<N-1&&T>rest+1.5)jumpTo(yOfT(rest+1.5))}};
@@ -853,15 +824,12 @@ addEventListener('keydown',e=>{if(!busy&&(e.key==='Home'||e.key==='End'))allow()
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(e.clientX>=docEl.clientWidth||e.clientY>=docEl.clientHeight)){sbDrag=true;allow()}},true);
 ['pointerup','pointercancel','mouseup','blur'].forEach(n=>addEventListener(n,()=>{sbDrag=false}));
 
-// mouse wheel / trackpad
 addEventListener('wheel',e=>{
 if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
 const dy=e.deltaY;if(Math.abs(dy)<1)return;
 const d=dy>0?1:-1,now=performance.now(),gap=now-lastW;
-// a new gesture = a pause in the wheel events, or a clear change of direction
 const fresh=gap>140||(d!==lastDir&&Math.abs(dy)>=10);
 lastW=now;lastDir=d;
-// locked while moving: the whole gesture is eaten, also what is left of it after the move has ended
 if(busy||now-unlockAt<250){e.preventDefault();swallow=true;return}
 const p=pinned();
 if(fresh){swallow=false;outside=!p}
@@ -872,22 +840,18 @@ if(tg<0)return;
 e.preventDefault();swallow=true;goTo(tg)
 },{passive:false});
 
-// touch: one swipe = one step
 let ty=0,tmode=0,tfired=false,tOut=false;
 addEventListener('touchstart',e=>{touching=true;sbDrag=false;ty=e.touches[0].clientY;tmode=0;tfired=false;tOut=!pinned();
-// a touch that starts while the page is moving does nothing at all (no scroll, no tap, no step afterwards)
 if(busy){tmode=1;tfired=true;if(e.cancelable)e.preventDefault()}},{passive:false});
 addEventListener('touchmove',e=>{
 if(busy){if(e.cancelable)e.preventDefault();return}
 if(!pinned())return;
-// the swipe started outside the section: it only brings us in, the next swipe makes the first step
 if(tOut){if(e.cancelable)e.preventDefault();return}
 const dy=ty-e.touches[0].clientY;
 if(tmode===0){
 if(Math.abs(dy)<1)return;
 tmode=(busy||stepFor(prog()*N,dy>0?1:-1)>=0)?1:2}
 if(tmode===2){
-// the swipe first pointed to "leave the section" but then turned towards a step: take it over
 if(!tfired&&Math.abs(dy)>=28){const tg=stepFor(prog()*N,dy>0?1:-1);if(tg>=0){tmode=1;tfired=true;if(e.cancelable)e.preventDefault();goTo(tg)}}
 return}
 if(e.cancelable)e.preventDefault();
@@ -897,7 +861,6 @@ const tg=stepFor(prog()*N,dy>0?1:-1);tfired=true;if(tg>=0)goTo(tg)}
 const tEnd=()=>{touching=false};
 addEventListener('touchend',tEnd,{passive:true});addEventListener('touchcancel',tEnd,{passive:true});
 
-// keyboard
 addEventListener('keydown',e=>{
 if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
 const tg0=e.target&&e.target.tagName;
@@ -912,7 +875,6 @@ const tg=stepFor(prog()*N,d);
 if(tg<0)return;
 e.preventDefault();goTo(tg)});
 
-// safety net (scrollbar drag, inertia, anything else): if scrolling stops between two countries, finish the move in the direction the user was going
 addEventListener('scroll',()=>{
 guard();
 const y=scrollY;if(y!==lastY){sdir=y>lastY?1:-1;lastY=y}
@@ -922,7 +884,6 @@ if(busy||touching||performance.now()-lastW<160||!pinned())return;
 const T=prog()*N;if(inHold(T)){settle();return}
 const tg=stepFor(T,sdir);if(tg>=0)goTo(tg,800)},170)},{passive:true});
 
-// clicking a level: glide to the middle of its hold
 tabs.forEach((b,i)=>b.onclick=()=>{
 const from=cStep();goTo(i,1300+250*Math.max(0,Math.abs(i-from)-1))});
 })();
